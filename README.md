@@ -2,6 +2,8 @@
 
 Caixa de ferramentas de PDF que roda **100% no navegador** — nenhum arquivo é enviado para servidor.
 
+**Demo:** https://migi-i.github.io/prensa/
+
 ## Por que eu fiz
 
 Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes são pessoais ou de trabalho. O Prensa resolve as tarefas mais comuns direto no navegador: o arquivo nunca sai do computador de quem usa.
