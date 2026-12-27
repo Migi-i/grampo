@@ -40,6 +40,7 @@
         }
 
         /* ---------- utilidades ---------- */
+        var MAX_BYTES = 200 * 1024 * 1024; /* limite de 200 MB por arquivo e por lote */
         function fmtBytes(n) {
           if (n < 1024) return n + " B";
           var units = ["KB", "MB", "GB"], v = n, i = -1;
@@ -100,7 +101,7 @@
             dzTitle: "Solte seu PDF aqui para comprimir",
             dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
-            note: "PDF com senha não é aceito · arquivos muito grandes dependem da memória do aparelho",
+            note: "PDF com senha não é aceito · limite de 200 MB por arquivo",
             accept: "application/pdf,.pdf", multiple: false,
             icon: '<path d="M4 4h16M4 20h16"/><path d="M12 7v4M9.5 9 12 11.5 14.5 9"/><path d="M12 17v-4M9.5 15 12 12.5 14.5 15"/>'
           },
@@ -122,7 +123,7 @@
             dzTitle: "Solte seu PDF aqui para separar",
             dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
-            note: "PDF com senha não é aceito · arquivos muito grandes dependem da memória do aparelho",
+            note: "PDF com senha não é aceito · limite de 200 MB por arquivo",
             accept: "application/pdf,.pdf", multiple: false,
             icon: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/>'
           },
@@ -342,6 +343,10 @@
         function loadFile(file) {
           if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
             showError("Esse arquivo não parece ser um PDF. Escolha um arquivo com extensão .pdf.");
+            return;
+          }
+          if (file.size > MAX_BYTES) {
+            showError("Esse arquivo tem " + fmtBytes(file.size) + " e passa do limite de 200 MB do Grampo. Separe o documento em partes menores e tente de novo.");
             return;
           }
           file.arrayBuffer().then(function (buf) {
@@ -879,6 +884,18 @@
             showError("Nenhum PDF na seleção. Para juntar, escolha arquivos com extensão .pdf.");
             return;
           }
+          var tooBig = pdfs.filter(function (f) { return f.size > MAX_BYTES; });
+          pdfs = pdfs.filter(function (f) { return f.size <= MAX_BYTES; });
+          var mergeTotal = state.mergeFiles.reduce(function (s, f) { return s + f.bytes.length; }, 0) +
+            pdfs.reduce(function (s, f) { return s + f.size; }, 0);
+          if (mergeTotal > MAX_BYTES) {
+            showError("A soma dos arquivos passa do limite de 200 MB do Grampo. Junte em lotes menores.");
+            return;
+          }
+          if (!pdfs.length) {
+            showError("Arquivo acima do limite de 200 MB do Grampo: " + tooBig.map(function (f) { return f.name; }).join(", ") + ".");
+            return;
+          }
           setBusy(true);
           var entries = [];
           var chain = Promise.resolve();
@@ -890,7 +907,10 @@
             });
           });
           chain.then(function () { return addMergeEntries(entries); })
-            .then(function () { setBusy(false); })
+            .then(function () {
+              setBusy(false);
+              if (tooBig.length) showError("Ficou de fora por passar do limite de 200 MB: " + tooBig.map(function (f) { return f.name; }).join(", ") + ".");
+            })
             .catch(function () { setBusy(false); showError("Não consegui ler um dos arquivos. Tente novamente."); });
         }
 
@@ -1014,6 +1034,18 @@
             showError("Nenhuma imagem na seleção. Escolha arquivos JPG, PNG, WebP ou GIF.");
             return;
           }
+          var tooBigImg = imgs.filter(function (f) { return f.size > MAX_BYTES; });
+          imgs = imgs.filter(function (f) { return f.size <= MAX_BYTES; });
+          var imgTotal = state.images.reduce(function (s, f) { return s + f.bytes.length; }, 0) +
+            imgs.reduce(function (s, f) { return s + f.size; }, 0);
+          if (imgTotal > MAX_BYTES) {
+            showError("A soma das imagens passa do limite de 200 MB do Grampo. Adicione em lotes menores.");
+            return;
+          }
+          if (!imgs.length) {
+            showError("Arquivo acima do limite de 200 MB do Grampo: " + tooBigImg.map(function (f) { return f.name; }).join(", ") + ".");
+            return;
+          }
           setBusy(true);
           var entries = [];
           var chain = Promise.resolve();
@@ -1025,7 +1057,10 @@
             });
           });
           chain.then(function () { return addImageEntries(entries); })
-            .then(function () { setBusy(false); })
+            .then(function () {
+              setBusy(false);
+              if (tooBigImg.length) showError("Ficou de fora por passar do limite de 200 MB: " + tooBigImg.map(function (f) { return f.name; }).join(", ") + ".");
+            })
             .catch(function () { setBusy(false); showError("Não consegui ler uma das imagens. Tente novamente."); });
         }
 

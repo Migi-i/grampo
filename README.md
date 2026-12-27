@@ -10,6 +10,8 @@ Caixa de ferramentas de PDF que roda **100% no navegador** — nenhum arquivo é
 
 Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes são pessoais ou de trabalho. O Grampo resolve as tarefas mais comuns direto no navegador: o arquivo nunca sai do computador de quem usa.
 
+O Grampo é **gratuito**, sem cadastro e sem limite de uso. O tamanho máximo de arquivo é de **200 MB** por arquivo (e por lote, ao juntar PDFs ou converter imagens).
+
 ## Ferramentas
 
 **Organizar**
