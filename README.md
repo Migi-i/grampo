@@ -2,6 +2,11 @@
 
 <h1 align="center">Grampo</h1>
 
+<p align="center">
+  <a href="https://github.com/Migi-i/grampo/actions/workflows/ci.yml"><img src="https://github.com/Migi-i/grampo/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg" alt="Licença MIT" /></a>
+</p>
+
 Caixa de ferramentas de PDF que roda **100% no navegador** — nenhum arquivo é enviado para servidor.
 
 **Demo:** https://migi-i.github.io/grampo/
@@ -66,6 +71,14 @@ npx serve .
 
 Depois abra o endereço que o servidor mostrar no navegador.
 
+## Testes
+
+```bash
+node --test "tests/*.test.mjs"
+```
+
+Os testes conferem a estrutura do projeto, o limite de 200 MB, a garantia de que a compressão nunca entrega um arquivo maior que o original, a ausência de chamadas de rede no código da ferramenta e o funcionamento do pdf-lib. Eles rodam automaticamente a cada push, pelo GitHub Actions.
+
 ## Tecnologias
 
 HTML, CSS e JavaScript, com pdf-lib, pdf.js e JSZip em `js/vendor/`.
@@ -74,8 +87,12 @@ HTML, CSS e JavaScript, com pdf-lib, pdf.js e JSZip em `js/vendor/`.
 
 - [ ] Proteger PDF com senha
 - [ ] Converter PDF para Word
-- [ ] Testes automatizados dos fluxos principais
+- [x] Testes automatizados dos fluxos principais
 
 ## Autor
 
 Pedro Henrique Gonçalves — estudante de ADS na FAETERJ, desenvolvedor web e UX/UI designer.
+
+## Licença
+
+MIT — veja [LICENSE](LICENSE).
