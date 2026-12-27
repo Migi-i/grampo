@@ -431,7 +431,7 @@
             job = chain.then(function () { return addImageEntries(entries); });
           } else {
             job = makeSample().then(function (bytes) {
-              loadBytes("exemplo-prensa.pdf", bytes);
+              loadBytes("exemplo-grampo.pdf", bytes);
             });
           }
           job.then(function () {
@@ -464,7 +464,7 @@
                         var page = pdf.addPage([595, 842]);
                         page.drawRectangle({ x: 0, y: 742, width: 595, height: 100, color: rgb(palettes[idx][0], palettes[idx][1], palettes[idx][2]) });
                         page.drawText(title, { x: 48, y: 786, size: 26, font: bold, color: rgb(1, 1, 1) });
-                        page.drawText("Documento gerado para testar as ferramentas do Prensa.", { x: 48, y: 758, size: 12, font: regular, color: rgb(1, 1, 1) });
+                        page.drawText("Documento gerado para testar as ferramentas do Grampo.", { x: 48, y: 758, size: 12, font: regular, color: rgb(1, 1, 1) });
                         page.drawImage(img, { x: 48, y: 300, width: 499, height: 374 });
                         for (var l = 0; l < 6; l++) {
                           page.drawRectangle({ x: 48, y: 252 - l * 26, width: 499 - (l % 3) * 70, height: 9, color: rgb(0.82, 0.82, 0.82) });

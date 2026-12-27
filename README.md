@@ -1,12 +1,14 @@
-# Prensa
+<p align="center"><img src="assets/logo.svg" width="96" alt="Logo do Grampo — folhas presas por um clipe vermelho" /></p>
+
+<h1 align="center">Grampo</h1>
 
 Caixa de ferramentas de PDF que roda **100% no navegador** — nenhum arquivo é enviado para servidor.
 
-**Demo:** https://migi-i.github.io/prensa/
+**Demo:** https://migi-i.github.io/grampo/
 
 ## Por que eu fiz
 
-Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes são pessoais ou de trabalho. O Prensa resolve as tarefas mais comuns direto no navegador: o arquivo nunca sai do computador de quem usa.
+Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes são pessoais ou de trabalho. O Grampo resolve as tarefas mais comuns direto no navegador: o arquivo nunca sai do computador de quem usa.
 
 ## Ferramentas
 
@@ -37,8 +39,10 @@ Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes s
 ## Estrutura
 
 ```
-prensa/
+grampo/
 ├── index.html
+├── assets/
+│   └── logo.svg
 ├── css/
 │   └── style.css
 └── js/
