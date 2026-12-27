@@ -1,25 +1,58 @@
+<a id="readme-top"></a>
+
 <p align="center"><img src="assets/logo.svg" width="96" alt="Logo do Grampo — folhas presas por um clipe vermelho" /></p>
 
 <h1 align="center">Grampo</h1>
+
+<p align="center">
+  Caixa de ferramentas de PDF que roda <strong>100% no navegador</strong> — nenhum arquivo é enviado para servidor.
+  <br />
+  <a href="https://migi-i.github.io/grampo/"><strong>Usar o Grampo »</strong></a>
+  ·
+  <a href="https://github.com/Migi-i/grampo/issues">Reportar problema</a>
+  ·
+  <a href="https://github.com/Migi-i/grampo/issues">Sugerir ferramenta</a>
+</p>
 
 <p align="center">
   <a href="https://github.com/Migi-i/grampo/actions/workflows/ci.yml"><img src="https://github.com/Migi-i/grampo/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg" alt="Licença MIT" /></a>
 </p>
 
-Caixa de ferramentas de PDF que roda **100% no navegador** — nenhum arquivo é enviado para servidor.
-
-**Demo:** https://migi-i.github.io/grampo/
-
 ![Página inicial do Grampo](assets/screenshot-home.jpg)
 
-![Comprimindo um PDF no Grampo: de 2,5 MB para 842 KB](assets/screenshot-comprimir.jpg)
+## Sumário
 
-## Por que eu fiz
+- [Sobre o projeto](#sobre-o-projeto)
+  - [Feito com](#feito-com)
+- [Ferramentas](#ferramentas)
+- [Como usar](#como-usar)
+- [Como rodar localmente](#como-rodar-localmente)
+- [Estrutura](#estrutura)
+- [Testes](#testes)
+- [Roteiro](#roteiro)
+- [Contribuindo](#contribuindo)
+- [Licença](#licença)
+- [Autor](#autor)
+- [Agradecimentos](#agradecimentos)
+
+## Sobre o projeto
 
 Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes são pessoais ou de trabalho. O Grampo resolve as tarefas mais comuns direto no navegador: o arquivo nunca sai do computador de quem usa.
 
 O Grampo é **gratuito**, sem cadastro e sem limite de uso. O tamanho máximo de arquivo é de **200 MB** por arquivo (e por lote, ao juntar PDFs ou converter imagens).
+
+![Comprimindo um PDF no Grampo: de 2,5 MB para 842 KB](assets/screenshot-comprimir.jpg)
+
+### Feito com
+
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+
+Bibliotecas em `js/vendor/`, sem depender de CDN: [pdf-lib](https://pdf-lib.js.org/), [pdf.js](https://mozilla.github.io/pdf.js/) e [JSZip](https://stuk.github.io/jszip/).
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 ## Ferramentas
 
@@ -30,7 +63,7 @@ O Grampo é **gratuito**, sem cadastro e sem limite de uso. O tamanho máximo de
 - Girar PDF — por página ou o documento inteiro
 
 **Otimizar**
-- Comprimir PDF — três níveis (Leve, Equilibrado, Forte), com comparativo de tamanho antes/depois
+- Comprimir PDF — três níveis (Leve, Equilibrado, Forte), com comparativo de tamanho antes/depois, e a garantia de nunca entregar um arquivo maior que o original
 
 **Converter**
 - Imagens para PDF — JPG, PNG, WebP e GIF, com tamanho de página e margem
@@ -41,11 +74,29 @@ O Grampo é **gratuito**, sem cadastro e sem limite de uso. O tamanho máximo de
 - Marca d'água — texto, tamanho, transparência, inclinação, cor, no centro ou repetida
 - Numerar páginas — posição, formato, número inicial e opção de pular a capa
 
-## Detalhes de uso
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-- O documento carregado acompanha você ao trocar de ferramenta
-- Cada ferramenta tem um exemplo gerado na hora, pra testar sem ter um arquivo em mãos
-- As bibliotecas vão junto do projeto, em `js/vendor/`, sem depender de CDN
+## Como usar
+
+1. Abra [migi-i.github.io/grampo](https://migi-i.github.io/grampo/).
+2. Escolha a ferramenta e solte o arquivo na página — ou teste com o exemplo gerado na hora, sem ter um arquivo em mãos.
+3. Ajuste as opções, processe e baixe o resultado.
+
+O documento carregado acompanha você ao trocar de ferramenta, então dá pra juntar, organizar e comprimir na sequência sem enviar o arquivo de novo.
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## Como rodar localmente
+
+Clone o repositório e sirva a pasta com qualquer servidor estático:
+
+```bash
+git clone https://github.com/Migi-i/grampo.git
+cd grampo
+npx serve .
+```
+
+Depois abra o endereço que o servidor mostrar no navegador. Não há etapa de build nem dependências pra instalar.
 
 ## Estrutura
 
@@ -53,27 +104,21 @@ O Grampo é **gratuito**, sem cadastro e sem limite de uso. O tamanho máximo de
 grampo/
 ├── index.html
 ├── assets/
-│   └── logo.svg
+│   ├── logo.svg
+│   ├── screenshot-home.jpg
+│   └── screenshot-comprimir.jpg
 ├── css/
 │   └── style.css
-└── js/
-    ├── app.js
-    └── vendor/
-        ├── pdf-lib.min.js
-        ├── pdf.min.js
-        ├── pdf.worker.min.js
-        └── jszip.min.js
+├── js/
+│   ├── app.js
+│   └── vendor/
+│       ├── pdf-lib.min.js
+│       ├── pdf.min.js
+│       ├── pdf.worker.min.js
+│       └── jszip.min.js
+└── tests/
+    └── smoke.test.mjs
 ```
-
-## Como rodar
-
-Sirva a pasta com qualquer servidor estático:
-
-```bash
-npx serve .
-```
-
-Depois abra o endereço que o servidor mostrar no navegador.
 
 ## Testes
 
@@ -83,20 +128,49 @@ node --test tests/smoke.test.mjs
 
 Os testes conferem a estrutura do projeto, o limite de 200 MB, a garantia de que a compressão nunca entrega um arquivo maior que o original, a ausência de chamadas de rede no código da ferramenta e o funcionamento do pdf-lib. Eles rodam automaticamente a cada push, pelo GitHub Actions.
 
-## Tecnologias
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-HTML, CSS e JavaScript, com pdf-lib, pdf.js e JSZip em `js/vendor/`.
+## Roteiro
 
-## Próximos passos
-
+- [x] 10 ferramentas rodando 100% no navegador
+- [x] Limite de 200 MB por arquivo
+- [x] Testes automatizados com CI
 - [ ] Proteger PDF com senha
 - [ ] Converter PDF para Word
-- [x] Testes automatizados dos fluxos principais
+- [ ] Atualizar o pdf.js para a versão mais recente
+
+Veja as [issues abertas](https://github.com/Migi-i/grampo/issues) para a lista completa de ideias e problemas conhecidos.
+
+## Contribuindo
+
+Contribuições são bem-vindas. Se você tem uma sugestão que deixaria o Grampo melhor, abra uma issue ou faça um fork e um pull request:
+
+1. Faça um fork do projeto
+2. Crie sua branch (`git checkout -b feature/minha-ideia`)
+3. Commit suas mudanças (`git commit -m 'feat: minha ideia'`)
+4. Push para a branch (`git push origin feature/minha-ideia`)
+5. Abra um Pull Request
+
+Se o Grampo te ajudou, uma estrela no repositório também conta. ⭐
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações.
 
 ## Autor
 
 Pedro Henrique Gonçalves — estudante de ADS na FAETERJ, desenvolvedor web e UX/UI designer.
 
-## Licença
+- GitHub: [@Migi-i](https://github.com/Migi-i)
+- Projeto: [github.com/Migi-i/grampo](https://github.com/Migi-i/grampo)
 
-MIT — veja [LICENSE](LICENSE).
+## Agradecimentos
+
+- [pdf-lib](https://pdf-lib.js.org/) — criação e edição dos PDFs
+- [pdf.js](https://mozilla.github.io/pdf.js/) — leitura e renderização das páginas
+- [JSZip](https://stuk.github.io/jszip/) — geração dos arquivos ZIP
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template) — inspiração para a estrutura deste README
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
