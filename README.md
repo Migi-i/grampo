@@ -32,19 +32,37 @@ Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes s
 
 - O documento carregado acompanha você ao trocar de ferramenta
 - Cada ferramenta tem um exemplo gerado na hora, pra testar sem ter um arquivo em mãos
-- As bibliotecas vão embutidas na própria página, sem depender de CDN
+- As bibliotecas vão junto do projeto, em `js/vendor/`, sem depender de CDN
+
+## Estrutura
+
+```
+prensa/
+├── index.html
+├── css/
+│   └── style.css
+└── js/
+    ├── app.js
+    └── vendor/
+        ├── pdf-lib.min.js
+        ├── pdf.min.js
+        ├── pdf.worker.min.js
+        └── jszip.min.js
+```
 
 ## Como rodar
 
-Abra o `index.html` no navegador — ou sirva a pasta com qualquer servidor estático:
+Sirva a pasta com qualquer servidor estático:
 
 ```bash
 npx serve .
 ```
 
+Depois abra o endereço que o servidor mostrar no navegador.
+
 ## Tecnologias
 
-HTML, CSS e JavaScript, com pdf-lib, pdf.js e JSZip embutidos na página.
+HTML, CSS e JavaScript, com pdf-lib, pdf.js e JSZip em `js/vendor/`.
 
 ## Próximos passos
 
