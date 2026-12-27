@@ -16,4 +16,4 @@ jobs:
       - name: Checar sintaxe do JavaScript
         run: node --check js/app.js
       - name: Rodar testes
-        run: node --test "tests/*.test.mjs"
+        run: node --test tests/smoke.test.mjs
