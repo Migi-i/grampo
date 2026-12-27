@@ -11,6 +11,10 @@ Caixa de ferramentas de PDF que roda **100% no navegador** — nenhum arquivo é
 
 **Demo:** https://migi-i.github.io/grampo/
 
+![Página inicial do Grampo](assets/screenshot-home.jpg)
+
+![Comprimindo um PDF no Grampo: de 2,5 MB para 842 KB](assets/screenshot-comprimir.jpg)
+
 ## Por que eu fiz
 
 Ferramentas de PDF online costumam pedir upload de documentos que muitas vezes são pessoais ou de trabalho. O Grampo resolve as tarefas mais comuns direto no navegador: o arquivo nunca sai do computador de quem usa.
