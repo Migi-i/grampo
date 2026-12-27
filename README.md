@@ -78,7 +78,7 @@ Depois abra o endereço que o servidor mostrar no navegador.
 ## Testes
 
 ```bash
-node --test "tests/*.test.mjs"
+node --test tests/smoke.test.mjs
 ```
 
 Os testes conferem a estrutura do projeto, o limite de 200 MB, a garantia de que a compressão nunca entrega um arquivo maior que o original, a ausência de chamadas de rede no código da ferramenta e o funcionamento do pdf-lib. Eles rodam automaticamente a cada push, pelo GitHub Actions.
