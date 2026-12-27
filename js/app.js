@@ -153,7 +153,7 @@
             desc: "Fotos e capturas viram um documento.",
             head: "Uma imagem por página, com tamanho e margem à sua escolha.",
             dzTitle: "Solte suas imagens aqui",
-            dzText: "fotos de documentos, capturas de tela, o que for — uma vira cada página.",
+            dzText: "fotos de documentos, capturas de tela, o que for — cada imagem vira uma página.",
             select: "Selecionar imagens", sample: "Testar com imagens de exemplo",
             note: "Aceita JPG, PNG, WebP e GIF · nada é enviado para servidor nenhum",
             accept: "image/*,.jpg,.jpeg,.png,.webp,.gif", multiple: true,
@@ -543,25 +543,38 @@
 
           var job = preserve ? compressPreserve() : compressRaster(level, gray);
           job.then(function (outBytes) {
+            /* Nunca entregar um arquivo maior que o original: se o método
+               escolhido aumentou o PDF, tenta também recompactar a estrutura
+               preservando o texto e fica com o menor resultado. */
+            if (preserve || outBytes.length < state.bytes.length) return { bytes: outBytes, method: preserve ? "preserve" : "raster" };
+            return compressPreserve().then(function (altBytes) {
+              return altBytes.length < outBytes.length
+                ? { bytes: altBytes, method: "preserve" }
+                : { bytes: outBytes, method: "raster" };
+            }).catch(function () { return { bytes: outBytes, method: "raster" }; });
+          }).then(function (result) {
             setBusy(false); hideProgress();
-            var before = state.bytes.length, after = outBytes.length;
+            var before = state.bytes.length;
+            var keptOriginal = result.bytes.length >= before;
+            var outBytes = keptOriginal ? state.bytes : result.bytes;
+            var after = outBytes.length;
             var pct = Math.round((1 - after / before) * 100);
-            var name = baseName(state.fileName) + "-comprimido.pdf";
+            var name = baseName(state.fileName) + (keptOriginal ? "-original.pdf" : "-comprimido.pdf");
             showResult({
-              title: pct > 0 ? "Apertado!" : "Processo concluído",
+              title: keptOriginal ? "Já estava otimizado" : "Apertado!",
               downloadName: name,
               blob: new Blob([outBytes], { type: "application/pdf" }),
               stats: [
                 { num: fmtBytes(before), lab: "antes" },
                 { num: fmtBytes(after), lab: "depois", good: pct > 0 },
-                { num: (pct > 0 ? "−" + pct + "%" : "+" + Math.abs(pct) + "%"), lab: pct > 0 ? "de redução" : "maior que o original", good: pct > 0 }
+                { num: (pct > 0 ? "−" + pct + "%" : "0%"), lab: pct > 0 ? "de redução" : "sem aumento", good: true }
               ],
               bars: { before: before, after: after },
-              note: pct > 0
-                ? "Compressão " + (preserve ? "com texto preservado" : level.label.toLowerCase() + (gray ? ", em tons de cinza" : "")) +
-                  " concluída em " + Math.max(1, Math.round((Date.now() - started) / 1000)) + "s, sem sair do seu navegador."
-                : "Este PDF já estava leve e o resultado ficou maior. Nesse caso, vale ficar com o arquivo original" +
-                  (preserve ? "." : " — ou tentar o modo “Preservar o texto selecionável”.")
+              note: keptOriginal
+                ? "Este PDF já estava leve: comprimir de novo só aumentaria o arquivo, então mantive o original, sem aumento nenhum."
+                : "Compressão " + (result.method === "preserve" ? "com texto preservado" : level.label.toLowerCase() + (gray ? ", em tons de cinza" : "")) +
+                  " concluída em " + Math.max(1, Math.round((Date.now() - started) / 1000)) + "s, sem sair do seu navegador." +
+                  (result.method === "preserve" && !preserve ? " O modo escolhido aumentaria o arquivo, então usei o que preserva o texto." : "")
             });
           }).catch(function (err) {
             setBusy(false); hideProgress();
