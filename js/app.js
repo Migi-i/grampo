@@ -1,13 +1,6 @@
 (function () {
         "use strict";
 
-        /* ---------- marquee ---------- */
-        var words = ["COMPRIMIR", "JUNTAR", "SEPARAR", "ORGANIZAR", "GIRAR", "CONVERTER", "MARCA D'ÁGUA", "NUMERAR", "SEM UPLOAD", "100% NO NAVEGADOR"];
-        var track = document.getElementById("marquee-track");
-        var seq = words.concat(words).concat(words).concat(words)
-          .map(function (w) { return "<span>" + w + " ✳</span>"; }).join("");
-        track.innerHTML = seq + seq;
-
         /* ---------- estado ---------- */
         var state = {
           mode: "comprimir",

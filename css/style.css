@@ -484,16 +484,7 @@
         .cat-tools { grid-template-columns: 1fr; }
       }
 
-      /* ---------- marquee ---------- */
-      .marquee { border-bottom: 1.5px solid var(--line); background: var(--yellow); color: #17150f; overflow: hidden; }
-      .marquee-track {
-        display: flex; gap: 2.2rem; width: max-content; padding: 0.55rem 0;
-        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: 0.04em;
-        animation: slide 26s linear infinite; white-space: nowrap;
-      }
-      @keyframes slide { to { transform: translateX(-50%); } }
       @media (prefers-reduced-motion: reduce) {
-        .marquee-track { animation: none; }
         html { scroll-behavior: auto; }
       }
 
