@@ -337,6 +337,31 @@
           });
         }
 
+
+        /* prévia real da primeira página atrás dos controles de posição */
+        function renderPreviewBg() {
+          var boxes = [$("num-preview"), $("sign-preview"), $("edit-preview")];
+          if (!state.doc) { boxes.forEach(function (b) { if (b) b.style.backgroundImage = ""; }); return; }
+          var doc = state.doc;
+          doc.getPage(1).then(function (page) {
+            var vp = page.getViewport({ scale: 1 });
+            var scale = 600 / vp.width;
+            var viewport = page.getViewport({ scale: scale });
+            var c = document.createElement("canvas");
+            c.width = viewport.width; c.height = viewport.height;
+            return page.render({ canvasContext: c.getContext("2d"), viewport: viewport }).promise.then(function () {
+              if (state.doc !== doc) return;
+              var url = c.toDataURL("image/jpeg", 0.8);
+              boxes.forEach(function (b) {
+                if (!b) return;
+                b.style.backgroundImage = "url(" + url + ")";
+                b.style.backgroundSize = "100% 100%";
+                b.style.aspectRatio = vp.width + " / " + vp.height;
+              });
+            });
+          }).catch(function () {});
+        }
+
         function refreshWorkspace() {
           workspace.classList.remove("hidden");
           var kind = TOOLS[state.mode].kind;
@@ -483,6 +508,7 @@
             state.order = [];
             for (var i = 1; i <= doc.numPages; i++) state.order.push(i);
             state.orgEls = {}; state.rot = {}; state.rotEls = {};
+            renderPreviewBg();
             $("org-thumbs").innerHTML = "";
             $("rot-thumbs").innerHTML = "";
             $("text-preview").value = "";
