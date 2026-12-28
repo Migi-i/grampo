@@ -72,7 +72,7 @@ Bibliotecas em `js/vendor/`, sem depender de CDN: [pdf-lib](https://pdf-lib.js.o
 
 **Editar**
 - Marca d'água — texto, tamanho, transparência, inclinação, cor, no centro ou repetida
-- Numerar páginas — posição, formato, número inicial e opção de pular a capa
+- Numerar páginas — posição nas 4 pontas, centralizada no topo/embaixo ou livre (arrastando numa prévia da página), fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato, número inicial e opção de pular a capa
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 

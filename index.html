@@ -385,6 +385,18 @@
                         <option value="sup-centro">Topo · centro</option>
                         <option value="sup-direita">Topo · direita</option>
                         <option value="sup-esquerda">Topo · esquerda</option>
+                        <option value="livre">Livre — arrastar na prévia</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="num-font">Fonte</label>
+                      <select id="num-font">
+                        <option value="Helvetica" selected>Helvetica</option>
+                        <option value="HelveticaBold">Helvetica negrito</option>
+                        <option value="TimesRoman">Times</option>
+                        <option value="TimesRomanBold">Times negrito</option>
+                        <option value="Courier">Courier</option>
+                        <option value="CourierBold">Courier negrito</option>
                       </select>
                     </div>
                     <div class="field">
@@ -401,12 +413,14 @@
                       <input type="number" id="num-start" min="0" value="1" />
                     </div>
                     <div class="field">
-                      <label for="num-size">Tamanho da fonte</label>
-                      <select id="num-size">
-                        <option value="9">Pequena (9 pt)</option>
-                        <option value="11" selected>Média (11 pt)</option>
-                        <option value="14">Grande (14 pt)</option>
-                      </select>
+                      <label for="num-size">Tamanho da fonte <span class="range-val" id="num-size-val">11 pt</span></label>
+                      <input type="range" id="num-size" min="8" max="32" step="1" value="11" />
+                    </div>
+                  </div>
+                  <div class="num-preview-wrap hidden" id="num-preview-wrap">
+                    <p class="hint">Clique ou arraste na página para colocar a numeração onde quiser. A posição vale para todas as páginas.</p>
+                    <div class="num-preview" id="num-preview" role="slider" aria-label="Posição livre da numeração" tabindex="0">
+                      <span class="num-preview-label" id="num-preview-label">1</span>
                     </div>
                   </div>
                   <label class="check-row">
@@ -543,7 +557,7 @@
               </div>
               <ul class="cat-tools">
                 <li><button type="button" data-goto="marca"><strong>Marca d'água</strong> — texto transparente sobre todas as páginas, no centro ou repetido.</button></li>
-                <li><button type="button" data-goto="numerar"><strong>Numerar páginas</strong> — posição, formato e número inicial, com opção de pular a capa.</button></li>
+                <li><button type="button" data-goto="numerar"><strong>Numerar páginas</strong> — posição (6 lugares ou livre, arrastando na prévia), fonte, tamanho, formato e número inicial, com opção de pular a capa.</button></li>
               </ul>
             </div>
           </div>
@@ -609,7 +623,7 @@
             </details>
             <details>
               <summary>A marca d'água e a numeração vão em todas as páginas?</summary>
-              <p>Vão. A marca d'água pode ficar no centro de cada página ou repetida pela folha, com tamanho, cor, inclinação e transparência ajustáveis. A numeração aceita posição, formato (<em>1</em>, <em>Página 1</em>, <em>1 de 10</em>), número inicial e a opção de não numerar a capa.</p>
+              <p>Vão. A marca d'água pode ficar no centro de cada página ou repetida pela folha, com tamanho, cor, inclinação e transparência ajustáveis. A numeração aceita posição — nas 4 pontas, centralizada no topo ou embaixo, ou livre arrastando numa prévia da página —, fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato (<em>1</em>, <em>Página 1</em>, <em>1 de 10</em>), número inicial e a opção de não numerar a capa.</p>
             </details>
             <details>
               <summary>Por que a extração de texto veio vazia?</summary>

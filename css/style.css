@@ -572,3 +572,18 @@
       .footer-in { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; align-items: center; font-size: 0.9rem; color: var(--muted); }
       .footer-in .brand-name { color: var(--ink); font-size: 1.1rem; }
       .footer-in .spacer { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; }
+
+      /* prévia de posição livre da numeração */
+      .num-preview-wrap { margin-bottom: 1.3rem; }
+      .num-preview-wrap .hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.5rem; }
+      .num-preview {
+        position: relative; width: min(300px, 100%); aspect-ratio: 210 / 297;
+        background: #fff; border: 2px solid var(--ink); border-radius: 8px;
+        cursor: crosshair; touch-action: none; box-shadow: 4px 4px 0 var(--ink);
+      }
+      .num-preview-label {
+        position: absolute; transform: translate(-50%, -50%);
+        font-weight: 700; color: #4d4d4d; background: var(--yellow, #ffd23f);
+        border: 1.5px solid var(--ink); border-radius: 6px; padding: 0.05rem 0.45rem;
+        pointer-events: none; user-select: none; white-space: nowrap;
+      }

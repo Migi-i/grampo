@@ -1635,6 +1635,50 @@
         });
 
         /* ---------- numerar páginas ---------- */
+        var numCustom = { x: 0.5, y: 0.94 }; /* frações da página, y a partir do topo */
+        function numPreviewSync() {
+          var livre = $("num-position").value === "livre";
+          $("num-preview-wrap").classList.toggle("hidden", !livre);
+          var label = $("num-preview-label");
+          label.style.left = (numCustom.x * 100) + "%";
+          label.style.top = (numCustom.y * 100) + "%";
+          label.style.fontSize = Math.max(10, parseInt($("num-size").value, 10) * 1.4) + "px";
+          label.style.fontFamily = $("num-font").value.indexOf("Times") === 0 ? "Georgia, serif"
+            : $("num-font").value.indexOf("Courier") === 0 ? "'Courier New', monospace" : "Helvetica, Arial, sans-serif";
+          label.style.fontWeight = $("num-font").value.indexOf("Bold") !== -1 ? "700" : "400";
+          $("num-size-val").textContent = $("num-size").value + " pt";
+        }
+        ["num-position", "num-font", "num-size"].forEach(function (id) {
+          $(id).addEventListener("input", numPreviewSync);
+          $(id).addEventListener("change", numPreviewSync);
+        });
+        (function () {
+          var box = $("num-preview"), dragging = false;
+          function place(ev) {
+            var r = box.getBoundingClientRect();
+            numCustom.x = Math.min(0.98, Math.max(0.02, (ev.clientX - r.left) / r.width));
+            numCustom.y = Math.min(0.98, Math.max(0.02, (ev.clientY - r.top) / r.height));
+            numPreviewSync();
+          }
+          box.addEventListener("pointerdown", function (ev) { dragging = true; box.setPointerCapture(ev.pointerId); place(ev); });
+          box.addEventListener("pointermove", function (ev) { if (dragging) place(ev); });
+          box.addEventListener("pointerup", function () { dragging = false; });
+          box.addEventListener("keydown", function (ev) {
+            var step = ev.shiftKey ? 0.05 : 0.01, used = true;
+            if (ev.key === "ArrowLeft") numCustom.x -= step;
+            else if (ev.key === "ArrowRight") numCustom.x += step;
+            else if (ev.key === "ArrowUp") numCustom.y -= step;
+            else if (ev.key === "ArrowDown") numCustom.y += step;
+            else used = false;
+            if (used) {
+              ev.preventDefault();
+              numCustom.x = Math.min(0.98, Math.max(0.02, numCustom.x));
+              numCustom.y = Math.min(0.98, Math.max(0.02, numCustom.y));
+              numPreviewSync();
+            }
+          });
+        })();
+        numPreviewSync();
         $("btn-number").addEventListener("click", function () {
           if (!state.doc || state.busy || !requireLibs()) return;
           clearError(); hideResult(); setBusy(true);
@@ -1648,7 +1692,7 @@
           var total = state.pageCount;
           var numbered = 0;
           PDFLib.PDFDocument.load(state.bytes.slice(), { updateMetadata: false }).then(function (pdf) {
-            return pdf.embedFont(PDFLib.StandardFonts.Helvetica).then(function (font) {
+            return pdf.embedFont(PDFLib.StandardFonts[$("num-font").value] || PDFLib.StandardFonts.Helvetica).then(function (font) {
               pdf.getPages().forEach(function (page, idx) {
                 if (skipFirst && idx === 0) return;
                 var n = start + idx - (skipFirst ? 1 : 0);
@@ -1658,10 +1702,16 @@
                   : String(n);
                 var w = page.getWidth(), h = page.getHeight();
                 var tw = font.widthOfTextAtSize(label, size);
-                var x = position.indexOf("esquerda") !== -1 ? 42
-                  : position.indexOf("direita") !== -1 ? w - 42 - tw
-                  : (w - tw) / 2;
-                var y = position.indexOf("sup") === 0 ? h - 42 : 34;
+                var x, y;
+                if (position === "livre") {
+                  x = Math.min(w - tw - 4, Math.max(4, numCustom.x * w - tw / 2));
+                  y = Math.min(h - size - 4, Math.max(4, h - numCustom.y * h - size / 2));
+                } else {
+                  x = position.indexOf("esquerda") !== -1 ? 42
+                    : position.indexOf("direita") !== -1 ? w - 42 - tw
+                    : (w - tw) / 2;
+                  y = position.indexOf("sup") === 0 ? h - 42 : 34;
+                }
                 page.drawText(label, {
                   x: x, y: y, size: size, font: font,
                   color: PDFLib.rgb(0.3, 0.3, 0.3)
