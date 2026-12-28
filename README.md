@@ -1,11 +1,11 @@
 <a id="readme-top"></a>
 
-<p align="center"><img src="assets/logo.svg" width="96" alt="Logo do Grampo — folhas presas por um clipe vermelho" /></p>
+<p align="center"><img src="assets/logo.svg" width="96" alt="Logo do Grampo: folhas presas por um clipe vermelho" /></p>
 
 <h1 align="center">Grampo</h1>
 
 <p align="center">
-  Caixa de ferramentas de PDF que roda <strong>100% gratuito e que roda 100% no navegador</strong> — nenhum arquivo é enviado para servidor.
+  Caixa de ferramentas de PDF que roda <strong>100% no navegador</strong>: nenhum arquivo é enviado para servidor.
   <br />
   <a href="https://migi-i.github.io/grampo/"><strong>Usar o Grampo »</strong></a>
   ·
@@ -57,41 +57,41 @@ Bibliotecas em `js/vendor/`, sem depender de CDN: [pdf-lib](https://pdf-lib.js.o
 
 ## Ferramentas
 
-São **17 ferramentas**, organizadas em cinco categorias — as mesmas do menu dropdown "Ferramentas" no cabeçalho do site e da grade da página inicial.
+São **17 ferramentas**, organizadas em cinco categorias, as mesmas do menu dropdown "Ferramentas" no cabeçalho do site e da grade da página inicial.
 
 **Organizar PDF**
-- Juntar PDF — vários arquivos, com reordenação antes de juntar
-- Separar PDF — extrair páginas, um PDF por página (ZIP), por intervalos ou a cada N páginas
-- Organizar páginas — reordenar e remover pelas miniaturas
-- Girar PDF — por página ou o documento inteiro
-- Inverter ordem — vira o documento de trás pra frente
+- Juntar PDF, vários arquivos, com reordenação antes de juntar
+- Separar PDF, extrair páginas, um PDF por página (ZIP), por intervalos ou a cada N páginas
+- Organizar páginas, reordenar e remover pelas miniaturas
+- Girar PDF, por página ou o documento inteiro
+- Inverter ordem, vira o documento de trás pra frente
 
 **Otimizar PDF**
-- Comprimir PDF — três níveis (Leve, Equilibrado, Forte), com comparativo de tamanho antes/depois, e a garantia de nunca entregar um arquivo maior que o original
-- Reparar PDF — reconstrói a estrutura de um arquivo que abre com erro
+- Comprimir PDF, três níveis (Leve, Equilibrado, Forte), com comparativo de tamanho antes/depois, e a garantia de nunca entregar um arquivo maior que o original
+- Reparar PDF, reconstrói a estrutura de um arquivo que abre com erro
 
 **Converter PDF**
-- Imagens para PDF — JPG, PNG, WebP e GIF, com tamanho de página e margem
-- PDF para JPG — 96, 150 ou 300 dpi, download em ZIP
-- Extrair imagens — imagens embutidas em PNG, num ZIP
-- Extrair texto — gera um `.txt`, com prévia e botão de copiar
+- Imagens para PDF, JPG, PNG, WebP e GIF, com tamanho de página e margem
+- PDF para JPG, 96, 150 ou 300 dpi, download em ZIP
+- Extrair imagens, imagens embutidas em PNG, num ZIP
+- Extrair texto, gera um `.txt`, com prévia e botão de copiar
 
 **Editar PDF**
-- Marca d'água — texto, tamanho, transparência, inclinação, cor, no centro ou repetida
-- Numerar páginas — posição nas 4 pontas, centralizada no topo/embaixo ou livre (arrastando numa prévia real da página), fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato, número inicial e opção de pular a capa
-- Recortar páginas — corta as margens de todas as páginas, por lado
-- Editar PDF — adicionar texto (tamanho e cor) ou imagem sobre as páginas, arrastando numa prévia real da página
+- Marca d'água, texto, tamanho, transparência, inclinação, cor, no centro ou repetida
+- Numerar páginas, posição nas 4 pontas, centralizada no topo/embaixo ou livre (arrastando numa prévia real da página), fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato, número inicial e opção de pular a capa
+- Recortar páginas, corta as margens de todas as páginas, por lado
+- Editar PDF, adicionar texto (tamanho e cor) ou imagem sobre as páginas, arrastando numa prévia real da página
 
 **Segurança do PDF**
-- Assinar PDF — desenhe a assinatura com o mouse ou o dedo (cor e espessura da caneta) ou envie uma imagem dela, posicione arrastando numa prévia real da página e aplique na primeira, última ou em todas as páginas. É assinatura visual, não certificado digital gov.br/ICP-Brasil
-- Desbloquear PDF — remove restrições de edição/impressão (não quebra senhas de abertura desconhecidas)
+- Assinar PDF, desenhe a assinatura com o mouse ou o dedo (cor e espessura da caneta) ou envie uma imagem dela, posicione arrastando numa prévia real da página e aplique na primeira, última ou em todas as páginas. É assinatura visual, não certificado digital gov.br/ICP-Brasil
+- Desbloquear PDF, remove restrições de edição/impressão (não quebra senhas de abertura desconhecidas)
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 ## Como usar
 
 1. Abra [migi-i.github.io/grampo](https://migi-i.github.io/grampo/).
-2. Escolha a ferramenta — pela grade ou pelo menu dropdown "Ferramentas", separado por categoria — e solte o arquivo na página — ou teste com o exemplo gerado na hora, sem ter um arquivo em mãos.
+2. Escolha a ferramenta, pela grade ou pelo menu dropdown "Ferramentas", separado por categoria, e solte o arquivo na página, ou teste com o exemplo gerado na hora, sem ter um arquivo em mãos.
 3. Ajuste as opções, processe e baixe o resultado.
 
 O documento carregado acompanha você ao trocar de ferramenta, então dá pra juntar, organizar e comprimir na sequência sem enviar o arquivo de novo.
@@ -184,16 +184,16 @@ Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações
 
 ## Autor
 
-Pedro Henrique Gonçalves — estudante de ADS na FAETERJ, desenvolvedor web e UX/UI designer.
+Pedro Henrique Gonçalves, estudante de ADS na FAETERJ, desenvolvedor web e UX/UI designer.
 
 - GitHub: [@Migi-i](https://github.com/Migi-i)
 - Projeto: [github.com/Migi-i/grampo](https://github.com/Migi-i/grampo)
 
 ## Agradecimentos
 
-- [pdf-lib](https://pdf-lib.js.org/) — criação e edição dos PDFs
-- [pdf.js](https://mozilla.github.io/pdf.js/) — leitura e renderização das páginas
-- [JSZip](https://stuk.github.io/jszip/) — geração dos arquivos ZIP
-- [Best-README-Template](https://github.com/othneildrew/Best-README-Template) — inspiração para a estrutura deste README
+- [pdf-lib](https://pdf-lib.js.org/): criação e edição dos PDFs
+- [pdf.js](https://mozilla.github.io/pdf.js/): leitura e renderização das páginas
+- [JSZip](https://stuk.github.io/jszip/): geração dos arquivos ZIP
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template): inspiração para a estrutura deste README
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>

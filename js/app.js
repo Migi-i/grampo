@@ -92,7 +92,7 @@
             desc: "Diminua o tamanho para enviar sem travar.",
             head: "Três níveis de força, com comparativo antes e depois.",
             dzTitle: "Solte seu PDF aqui para comprimir",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · limite de 200 MB por arquivo",
             accept: "application/pdf,.pdf", multiple: false,
@@ -103,7 +103,7 @@
             desc: "Vários PDFs viram um documento só.",
             head: "Adicione os arquivos, defina a ordem e baixe um PDF único.",
             dzTitle: "Solte os PDFs aqui para juntar",
-            dzText: "pode soltar vários de uma vez — depois você ordena do seu jeito.",
+            dzText: "pode soltar vários de uma vez, depois você ordena do seu jeito.",
             select: "Selecionar PDFs", sample: "Testar com PDFs de exemplo",
             note: "PDFs com senha não são aceitos · a ordem pode ser ajustada antes de juntar",
             accept: "application/pdf,.pdf", multiple: true,
@@ -114,7 +114,7 @@
             desc: "Extraia páginas ou divida em partes.",
             head: "Por miniaturas, intervalos ou blocos de páginas.",
             dzTitle: "Solte seu PDF aqui para separar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · limite de 200 MB por arquivo",
             accept: "application/pdf,.pdf", multiple: false,
@@ -125,7 +125,7 @@
             desc: "Reordene e remova páginas.",
             head: "Veja as miniaturas, mude a ordem e tire o que não serve.",
             dzTitle: "Solte seu PDF aqui para organizar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -136,7 +136,7 @@
             desc: "Corrija páginas viradas ou deitadas.",
             head: "Toque numa página para girar 90°, ou gire o documento inteiro.",
             dzTitle: "Solte seu PDF aqui para girar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -147,7 +147,7 @@
             desc: "Fotos e capturas viram um documento.",
             head: "Uma imagem por página, com tamanho e margem à sua escolha.",
             dzTitle: "Solte suas imagens aqui",
-            dzText: "fotos de documentos, capturas de tela, o que for — cada imagem vira uma página.",
+            dzText: "fotos de documentos, capturas de tela, o que for, cada imagem vira uma página.",
             select: "Selecionar imagens", sample: "Testar com imagens de exemplo",
             note: "Aceita JPG, PNG, WebP e GIF · nada é enviado para servidor nenhum",
             accept: "image/*,.jpg,.jpeg,.png,.webp,.gif", multiple: true,
@@ -158,7 +158,7 @@
             desc: "Cada página vira uma imagem.",
             head: "Escolha a resolução e baixe as páginas como JPG.",
             dzTitle: "Solte seu PDF aqui para converter",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · várias páginas são entregues em ZIP",
             accept: "application/pdf,.pdf", multiple: false,
@@ -167,9 +167,9 @@
           "marca": {
             name: "Marca d'água", cat: "Editar", color: "--gold", soft: "--gold-soft", kind: "pdf",
             desc: "Texto transparente sobre as páginas.",
-            head: "CONFIDENCIAL, RASCUNHO, seu nome — em todas as páginas.",
+            head: "CONFIDENCIAL, RASCUNHO, seu nome, em todas as páginas.",
             dzTitle: "Solte seu PDF aqui para marcar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -178,9 +178,9 @@
           "numerar": {
             name: "Numerar páginas", cat: "Editar", color: "--teal", soft: "--teal-soft", kind: "pdf",
             desc: "Números no rodapé ou no topo.",
-            head: "Posição, formato e número inicial — com opção de pular a capa.",
+            head: "Posição, formato e número inicial, com opção de pular a capa.",
             dzTitle: "Solte seu PDF aqui para numerar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -191,7 +191,7 @@
             desc: "Desenhe sua assinatura e coloque no documento.",
             head: "Desenhe com o mouse ou o dedo, ou envie uma imagem da assinatura, e posicione onde quiser.",
             dzTitle: "Solte seu PDF aqui para assinar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · a assinatura nunca sai do seu aparelho",
             accept: "application/pdf,.pdf", multiple: false,
@@ -202,7 +202,7 @@
             desc: "Remove a senha e as restrições.",
             head: "Informe a senha, se houver, e baixe uma cópia livre.",
             dzTitle: "Solte seu PDF aqui para desbloquear",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "A senha é usada só aqui no navegador · nada é enviado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -213,7 +213,7 @@
             desc: "Corta as margens das páginas.",
             head: "Ajuste quanto cortar de cada lado, em todas as páginas.",
             dzTitle: "Solte seu PDF aqui para recortar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -224,7 +224,7 @@
             desc: "Vira o documento de trás pra frente.",
             head: "A última página vira a primeira, num clique.",
             dzTitle: "Solte seu PDF aqui para inverter",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -235,7 +235,7 @@
             desc: "Tira as imagens de dentro do PDF.",
             head: "As imagens embutidas saem em PNG, num ZIP.",
             dzTitle: "Solte seu PDF aqui para extrair as imagens",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -246,7 +246,7 @@
             desc: "Reconstrói um PDF que abre com erro.",
             head: "Recria a estrutura interna do arquivo, página a página.",
             dzTitle: "Solte seu PDF aqui para reparar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "Funciona mesmo em arquivos que outros leitores recusam",
             accept: "application/pdf,.pdf", multiple: false,
@@ -257,7 +257,7 @@
             desc: "Adicione texto ou imagem às páginas.",
             head: "Escreva um texto ou envie uma imagem e posicione arrastando na prévia.",
             dzTitle: "Solte seu PDF aqui para editar",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
@@ -268,7 +268,7 @@
             desc: "O conteúdo escrito sai em .txt.",
             head: "Para citar, resumir ou colar em outro lugar.",
             dzTitle: "Solte seu PDF aqui para extrair o texto",
-            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
             note: "PDF digitalizado como imagem não tem texto para extrair",
             accept: "application/pdf,.pdf", multiple: false,
@@ -721,7 +721,7 @@
 
         function friendlyErr(err) {
           if (err && /password|encrypt/i.test(err.message || "")) return "O PDF parece estar protegido por senha.";
-          if (err && /memory|allocation/i.test(err.message || "")) return "O arquivo é grande demais para a memória deste aparelho — separe em partes e tente de novo.";
+          if (err && /memory|allocation/i.test(err.message || "")) return "O arquivo é grande demais para a memória deste aparelho, separe em partes e tente de novo.";
           return "Tente um nível mais leve ou um arquivo menor.";
         }
 
@@ -906,7 +906,7 @@
           var parts = text.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
           if (!parts.length) throw new Error("Digite ao menos um intervalo, como 1-3 ou 5.");
           return parts.map(function (part) {
-            var m = part.match(/^(\d+)\s*[-–—]\s*(\d+)$/) || part.match(/^(\d+)$/);
+            var m = part.match(/^(\d+)\s*[-–, ]\s*(\d+)$/) || part.match(/^(\d+)$/);
             if (!m) throw new Error("Não entendi o trecho “" + part + "”. Use o formato 1-3, 5, 8-10.");
             var a = parseInt(m[1], 10);
             var b = m[2] ? parseInt(m[2], 10) : a;
@@ -982,7 +982,7 @@
                   { num: String(groups[0].pages.length), lab: groups[0].pages.length === 1 ? "página no novo PDF" : "páginas no novo PDF" },
                   { num: fmtBytes(outputs[0].bytes.length), lab: "tamanho do arquivo" }
                 ],
-                note: "O documento original continua intacto — este é um arquivo novo, gerado no seu navegador."
+                note: "O documento original continua intacto, este é um arquivo novo, gerado no seu navegador."
               });
               return;
             }
@@ -1837,7 +1837,7 @@
                 var n = start + idx - (skipFirst ? 1 : 0);
                 var label = format === "pagina" ? "Página " + n
                   : format === "de" ? n + " de " + (start + total - 1 - (skipFirst ? 1 : 0))
-                  : format === "traco" ? "— " + n + " —"
+                  : format === "traco" ? ",  " + n + ", "
                   : String(n);
                 var w = page.getWidth(), h = page.getHeight();
                 var tw = font.widthOfTextAtSize(label, size);
@@ -2097,7 +2097,7 @@
         $("btn-crop").addEventListener("click", function () {
           var t = parseInt($("crop-top").value, 10) / 100, b = parseInt($("crop-bottom").value, 10) / 100,
               l = parseInt($("crop-left").value, 10) / 100, r = parseInt($("crop-right").value, 10) / 100;
-          if (t + b >= 0.9 || l + r >= 0.9) { showError("O corte está grande demais — sobraria quase nada da página. Reduza os valores."); return; }
+          if (t + b >= 0.9 || l + r >= 0.9) { showError("O corte está grande demais, sobraria quase nada da página. Reduza os valores."); return; }
           transformPdf({
             progress: "Recortando as páginas…", title: "Recortado!", suffix: "-recortado.pdf",
             note: "Margens cortadas em todas as páginas. O original continua intacto.",
@@ -2182,7 +2182,7 @@
           }).catch(function (err) {
             setBusy(false); hideProgress();
             showError(found === 0
-              ? "Não encontrei imagens embutidas neste PDF. Se ele for digitalizado, cada página é uma imagem só — use o PDF para JPG."
+              ? "Não encontrei imagens embutidas neste PDF. Se ele for digitalizado, cada página é uma imagem só, use o PDF para JPG."
               : "Algo deu errado ao extrair as imagens. " + friendlyErr(err));
           });
         });

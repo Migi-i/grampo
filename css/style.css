@@ -527,7 +527,7 @@
       .duo-tag { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
       .duo-card ul { margin: 0; padding: 0; list-style: none; }
       .duo-card li { padding: 0.55rem 0; border-top: 1px dashed var(--line-soft); display: flex; gap: 0.6rem; }
-      .duo-card li::before { content: "—"; color: var(--c); font-weight: 800; }
+      .duo-card li::before { content: ", "; color: var(--c); font-weight: 800; }
       .diagram { height: 120px; display: flex; align-items: center; justify-content: center; gap: 1rem; background: var(--bg); border: 1.5px dashed var(--muted); border-radius: 14px; }
       .diag-bars { display: grid; gap: 7px; width: 62%; }
       .diag-bars i { display: block; height: 15px; border-radius: 999px; border: 1.5px solid var(--line); }

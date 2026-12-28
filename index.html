@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="description" content="Comprima, junte, separe, gire, organize e converta PDFs direto no navegador — sem upload, sem cadastro e sem instalar nada." />
+    <meta name="description" content="Comprima, junte, separe, gire, organize e converta PDFs direto no navegador, sem upload, sem cadastro e sem instalar nada." />
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
-    <title>Grampo — Ferramentas de PDF no navegador</title>
+    <title>Grampo: Ferramentas de PDF no navegador</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
   <body>
     <header>
       <div class="wrap header-in">
-        <a class="brand" href="#topo" aria-label="Grampo — início">
+        <a class="brand" href="#topo" aria-label="Grampo, início">
           <span class="brand-mark" aria-hidden="true">
             <img src="assets/logo.svg" alt="" width="34" height="34" />
           </span>
@@ -46,7 +46,7 @@
           <h1>A gente <span class="aperte">aperta</span>, <span class="corte">corta</span>, junta e gira. <span class="hl">Pronto.</span></h1>
           <p class="hero-sub">
             O <strong>Grampo</strong> é uma caixa de ferramentas de PDF que roda direto nesta página:
-            comprimir, juntar, separar, organizar, girar, converter, marcar e numerar — sem enviar seu arquivo
+            comprimir, juntar, separar, organizar, girar, converter, marcar e numerar, sem enviar seu arquivo
             para servidor nenhum, sem cadastro e sem instalar programa. Escolha a ferramenta e solte o arquivo.
           </p>
           <div class="hero-points">
@@ -59,7 +59,7 @@
           <div id="ferramentas">
             <div class="tools-head">
               <h2>Escolha a ferramenta</h2>
-              <p>Dezessete jeitos de resolver seu PDF — todos rodando aqui, no seu navegador.</p>
+              <p>Dezessete jeitos de resolver seu PDF, todos rodando aqui, no seu navegador.</p>
             </div>
             <div class="tools-grid" id="tools-grid" role="group" aria-label="Ferramentas de PDF"></div>
           </div>
@@ -83,7 +83,7 @@
                   <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>
                 </div>
                 <h2 id="dz-title">Solte seu PDF aqui</h2>
-                <p id="dz-text">ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.</p>
+                <p id="dz-text">ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.</p>
                 <div class="dz-actions">
                   <button class="btn btn-primary" id="btn-select" type="button">Selecionar PDF</button>
                   <button class="btn" id="btn-sample" type="button">Testar com um PDF de exemplo</button>
@@ -138,7 +138,7 @@
                     <input type="checkbox" id="opt-gray" />
                     <span>
                       <strong>Converter para tons de cinza</strong>
-                      <span>Remove as cores e enxuga ainda mais — ideal para documentos digitalizados e apostilas.</span>
+                      <span>Remove as cores e enxuga ainda mais, ideal para documentos digitalizados e apostilas.</span>
                     </span>
                   </label>
                   <div class="warn-note" id="warn-raster">
@@ -233,7 +233,7 @@
                       <button class="chip-btn" id="btn-org-reset" type="button">Restaurar original</button>
                     </span>
                   </div>
-                  <p class="hint" style="color:var(--muted);font-size:.9rem;margin:0 0 .8rem">Use as setas (ou arraste no computador) para mudar a ordem. O × remove a página do resultado — o arquivo original não é alterado.</p>
+                  <p class="hint" style="color:var(--muted);font-size:.9rem;margin:0 0 .8rem">Use as setas (ou arraste no computador) para mudar a ordem. O × remove a página do resultado, o arquivo original não é alterado.</p>
                   <div class="thumbs" id="org-thumbs" aria-label="Páginas na ordem do resultado"></div>
                   <button class="btn btn-primary btn-big" id="btn-organize" type="button">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -388,7 +388,7 @@
                         <option value="sup-centro">Topo · centro</option>
                         <option value="sup-direita">Topo · direita</option>
                         <option value="sup-esquerda">Topo · esquerda</option>
-                        <option value="livre">Livre — arrastar na prévia</option>
+                        <option value="livre">Livre: arrastar na prévia</option>
                       </select>
                     </div>
                     <div class="field">
@@ -408,7 +408,7 @@
                         <option value="simples" selected>1</option>
                         <option value="pagina">Página 1</option>
                         <option value="de">1 de 10</option>
-                        <option value="traco">— 1 —</option>
+                        <option value="traco">,  1, </option>
                       </select>
                     </div>
                     <div class="field">
@@ -442,7 +442,7 @@
 <!-- painel assinatura -->
                 <div id="panel-assinatura" class="hidden">
                   <h3 class="panel-title">Sua assinatura</h3>
-                  <p style="color:var(--muted);margin:0 0 0.8rem">Desenhe com o mouse ou o dedo no quadro abaixo — ou envie uma imagem da sua assinatura já digitalizada. Nada sai do seu aparelho.</p>
+                  <p style="color:var(--muted);margin:0 0 0.8rem">Desenhe com o mouse ou o dedo no quadro abaixo, ou envie uma imagem da sua assinatura já digitalizada. Nada sai do seu aparelho.</p>
                   <canvas id="sign-canvas" class="sign-canvas" width="900" height="320" aria-label="Quadro para desenhar a assinatura"></canvas>
                   <div class="opt-grid" style="margin-top:1rem">
                     <div class="field">
@@ -530,7 +530,7 @@
 
                 <div id="panel-reparar" class="hidden">
                   <h3 class="panel-title">Reconstruir o arquivo</h3>
-                  <p style="color:var(--muted);margin:0 0 1.2rem">Recria a estrutura interna do PDF página a página — útil quando o arquivo abre com erro ou outro leitor recusa.</p>
+                  <p style="color:var(--muted);margin:0 0 1.2rem">Recria a estrutura interna do PDF página a página, útil quando o arquivo abre com erro ou outro leitor recusa.</p>
                   <button class="btn btn-primary btn-big" id="btn-repair" type="button">Reparar e baixar</button>
                 </div>
 
@@ -573,7 +573,7 @@
                 <!-- painel extrair texto -->
                 <div id="panel-texto" class="hidden">
                   <h3 class="panel-title">Texto do documento</h3>
-                  <p style="color:var(--muted);margin:0 0 1.1rem">Extrai a camada de texto do PDF para um arquivo .txt — útil para citar, resumir ou colar em outro lugar. PDFs digitalizados como imagem não têm texto para extrair.</p>
+                  <p style="color:var(--muted);margin:0 0 1.1rem">Extrai a camada de texto do PDF para um arquivo .txt, útil para citar, resumir ou colar em outro lugar. PDFs digitalizados como imagem não têm texto para extrair.</p>
                   <textarea class="text-preview hidden" id="text-preview" readonly aria-label="Texto extraído"></textarea>
                   <div class="panel-actions">
                     <button class="btn btn-primary btn-big" id="btn-extract" type="button">
@@ -632,12 +632,12 @@
             <div class="step">
               <span class="n">2</span>
               <h3>Ajuste do seu jeito</h3>
-              <p>Força da compressão, ordem das páginas, ângulo do giro, texto da marca d'água — cada ferramenta mostra só as opções que importam, com miniaturas para conferir antes.</p>
+              <p>Força da compressão, ordem das páginas, ângulo do giro, texto da marca d'água, cada ferramenta mostra só as opções que importam, com miniaturas para conferir antes.</p>
             </div>
             <div class="step">
               <span class="n">3</span>
               <h3>Baixe o resultado</h3>
-              <p>Veja o resumo do que foi feito e baixe o PDF novo — ou o ZIP, quando o resultado gera vários arquivos, como páginas separadas ou imagens.</p>
+              <p>Veja o resumo do que foi feito e baixe o PDF novo, ou o ZIP, quando o resultado gera vários arquivos, como páginas separadas ou imagens.</p>
             </div>
           </div>
         </div>
@@ -657,10 +657,10 @@
                 <h3>Páginas no lugar certo</h3>
               </div>
               <ul class="cat-tools">
-                <li><button type="button" data-goto="juntar"><strong>Juntar PDF</strong> — vários arquivos viram um só, na ordem que você definir.</button></li>
-                <li><button type="button" data-goto="separar"><strong>Separar PDF</strong> — extraia páginas, divida por intervalos ou gere um PDF por página.</button></li>
-                <li><button type="button" data-goto="organizar"><strong>Organizar páginas</strong> — reordene e remova páginas vendo as miniaturas.</button></li>
-                <li><button type="button" data-goto="girar"><strong>Girar PDF</strong> — corrija páginas deitadas ou de cabeça para baixo, uma a uma ou todas.</button></li>
+                <li><button type="button" data-goto="juntar"><strong>Juntar PDF</strong>: vários arquivos viram um só, na ordem que você definir.</button></li>
+                <li><button type="button" data-goto="separar"><strong>Separar PDF</strong>: extraia páginas, divida por intervalos ou gere um PDF por página.</button></li>
+                <li><button type="button" data-goto="organizar"><strong>Organizar páginas</strong>: reordene e remova páginas vendo as miniaturas.</button></li>
+                <li><button type="button" data-goto="girar"><strong>Girar PDF</strong>: corrija páginas deitadas ou de cabeça para baixo, uma a uma ou todas.</button></li>
               </ul>
             </div>
             <div class="cat-row">
@@ -669,8 +669,8 @@
                 <h3>Leve para enviar</h3>
               </div>
               <ul class="cat-tools">
-                <li><button type="button" data-goto="comprimir"><strong>Comprimir PDF</strong> — três níveis de força, tons de cinza e opção de preservar o texto selecionável.</button></li>
-                <li><button type="button" data-goto="comprimir"><strong>Comparativo antes/depois</strong> — veja quanto encolheu antes de baixar, sem surpresa.</button></li>
+                <li><button type="button" data-goto="comprimir"><strong>Comprimir PDF</strong>: três níveis de força, tons de cinza e opção de preservar o texto selecionável.</button></li>
+                <li><button type="button" data-goto="comprimir"><strong>Comparativo antes/depois</strong>: veja quanto encolheu antes de baixar, sem surpresa.</button></li>
               </ul>
             </div>
             <div class="cat-row">
@@ -679,9 +679,9 @@
                 <h3>De um formato para outro</h3>
               </div>
               <ul class="cat-tools">
-                <li><button type="button" data-goto="imagens-pdf"><strong>Imagens para PDF</strong> — fotos e capturas de tela viram um documento, uma por página.</button></li>
-                <li><button type="button" data-goto="pdf-jpg"><strong>PDF para JPG</strong> — cada página vira uma imagem, na resolução que você escolher.</button></li>
-                <li><button type="button" data-goto="texto"><strong>Extrair texto</strong> — o conteúdo escrito sai num arquivo .txt, pronto para citar e colar.</button></li>
+                <li><button type="button" data-goto="imagens-pdf"><strong>Imagens para PDF</strong>: fotos e capturas de tela viram um documento, uma por página.</button></li>
+                <li><button type="button" data-goto="pdf-jpg"><strong>PDF para JPG</strong>: cada página vira uma imagem, na resolução que você escolher.</button></li>
+                <li><button type="button" data-goto="texto"><strong>Extrair texto</strong>: o conteúdo escrito sai num arquivo .txt, pronto para citar e colar.</button></li>
               </ul>
             </div>
             <div class="cat-row">
@@ -690,15 +690,15 @@
                 <h3>Acabamento de documento</h3>
               </div>
               <ul class="cat-tools">
-                <li><button type="button" data-goto="marca"><strong>Marca d'água</strong> — texto transparente sobre todas as páginas, no centro ou repetido.</button></li>
-                <li><button type="button" data-goto="numerar"><strong>Numerar páginas</strong> — posição (6 lugares ou livre, arrastando na prévia), fonte, tamanho, formato e número inicial, com opção de pular a capa.</button></li>
-                <li><button type="button" data-goto="assinatura"><strong>Assinar PDF</strong> — desenhe sua assinatura com o mouse ou o dedo (ou envie uma imagem) e posicione onde quiser.</button></li>
-                <li><button type="button" data-goto="desbloquear"><strong>Desbloquear PDF</strong> — remove senha e restrições de edição e impressão.</button></li>
-                <li><button type="button" data-goto="recortar"><strong>Recortar páginas</strong> — corta as margens de todas as páginas.</button></li>
-                <li><button type="button" data-goto="inverter"><strong>Inverter ordem</strong> — vira o documento de trás pra frente.</button></li>
-                <li><button type="button" data-goto="extrair-imagens"><strong>Extrair imagens</strong> — tira as imagens embutidas e entrega em ZIP.</button></li>
-                <li><button type="button" data-goto="reparar"><strong>Reparar PDF</strong> — reconstrói um arquivo que abre com erro.</button></li>
-                <li><button type="button" data-goto="editar"><strong>Editar PDF</strong> — adicione texto ou imagem sobre as páginas.</button></li>
+                <li><button type="button" data-goto="marca"><strong>Marca d'água</strong>: texto transparente sobre todas as páginas, no centro ou repetido.</button></li>
+                <li><button type="button" data-goto="numerar"><strong>Numerar páginas</strong>: posição (6 lugares ou livre, arrastando na prévia), fonte, tamanho, formato e número inicial, com opção de pular a capa.</button></li>
+                <li><button type="button" data-goto="assinatura"><strong>Assinar PDF</strong>: desenhe sua assinatura com o mouse ou o dedo (ou envie uma imagem) e posicione onde quiser.</button></li>
+                <li><button type="button" data-goto="desbloquear"><strong>Desbloquear PDF</strong>: remove senha e restrições de edição e impressão.</button></li>
+                <li><button type="button" data-goto="recortar"><strong>Recortar páginas</strong>: corta as margens de todas as páginas.</button></li>
+                <li><button type="button" data-goto="inverter"><strong>Inverter ordem</strong>: vira o documento de trás pra frente.</button></li>
+                <li><button type="button" data-goto="extrair-imagens"><strong>Extrair imagens</strong>: tira as imagens embutidas e entrega em ZIP.</button></li>
+                <li><button type="button" data-goto="reparar"><strong>Reparar PDF</strong>: reconstrói um arquivo que abre com erro.</button></li>
+                <li><button type="button" data-goto="editar"><strong>Editar PDF</strong>: adicione texto ou imagem sobre as páginas.</button></li>
               </ul>
             </div>
           </div>
@@ -740,11 +740,11 @@
             </details>
             <details>
               <summary>Por que o texto deixou de ser selecionável depois de comprimir?</summary>
-              <p>Porque, para encolher de verdade, cada página é redesenhada como uma imagem otimizada — é assim que PDFs digitalizados perdem a maior parte do peso. Se você precisa copiar ou buscar texto no resultado, marque <strong>“Preservar o texto selecionável”</strong>: a redução será menor, mas o texto continua lá.</p>
+              <p>Porque, para encolher de verdade, cada página é redesenhada como uma imagem otimizada, é assim que PDFs digitalizados perdem a maior parte do peso. Se você precisa copiar ou buscar texto no resultado, marque <strong>“Preservar o texto selecionável”</strong>: a redução será menor, mas o texto continua lá.</p>
             </details>
             <details>
               <summary>O PDF comprimido ficou maior que o original. E agora?</summary>
-              <p>Acontece com PDFs que já nasceram leves, só com texto vetorial. Nesse caso a ferramenta avisa e o melhor é ficar com o arquivo original — ou tentar o modo de preservar texto, que só reorganiza a estrutura interna.</p>
+              <p>Acontece com PDFs que já nasceram leves, só com texto vetorial. Nesse caso a ferramenta avisa e o melhor é ficar com o arquivo original, ou tentar o modo de preservar texto, que só reorganiza a estrutura interna.</p>
             </details>
             <details>
               <summary>Como separo só algumas páginas?</summary>
@@ -752,7 +752,7 @@
             </details>
             <details>
               <summary>Como junto vários PDFs em um só?</summary>
-              <p>Abra <strong>Juntar PDF</strong> e solte todos os arquivos de uma vez (ou adicione um a um). Use as setas para definir a ordem — capa, miolo, anexos — e baixe o documento único. As páginas originais são copiadas sem perda de qualidade.</p>
+              <p>Abra <strong>Juntar PDF</strong> e solte todos os arquivos de uma vez (ou adicione um a um). Use as setas para definir a ordem, capa, miolo, anexos, e baixe o documento único. As páginas originais são copiadas sem perda de qualidade.</p>
             </details>
             <details>
               <summary>Posso transformar fotos em PDF?</summary>
@@ -764,11 +764,11 @@
             </details>
             <details>
               <summary>A marca d'água e a numeração vão em todas as páginas?</summary>
-              <p>Vão. A marca d'água pode ficar no centro de cada página ou repetida pela folha, com tamanho, cor, inclinação e transparência ajustáveis. A numeração aceita posição — nas 4 pontas, centralizada no topo ou embaixo, ou livre arrastando numa prévia da página —, fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato (<em>1</em>, <em>Página 1</em>, <em>1 de 10</em>), número inicial e a opção de não numerar a capa.</p>
+              <p>Vão. A marca d'água pode ficar no centro de cada página ou repetida pela folha, com tamanho, cor, inclinação e transparência ajustáveis. A numeração aceita posição, nas 4 pontas, centralizada no topo ou embaixo, ou livre arrastando numa prévia da página, fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato (<em>1</em>, <em>Página 1</em>, <em>1 de 10</em>), número inicial e a opção de não numerar a capa.</p>
             </details>
             <details>
               <summary>Por que a extração de texto veio vazia?</summary>
-              <p>Porque esse PDF provavelmente é uma imagem digitalizada, sem camada de texto — para o computador, é uma foto da página. A extração funciona em PDFs gerados por programas (Word, navegador, sistemas), onde o texto existe de verdade.</p>
+              <p>Porque esse PDF provavelmente é uma imagem digitalizada, sem camada de texto, para o computador, é uma foto da página. A extração funciona em PDFs gerados por programas (Word, navegador, sistemas), onde o texto existe de verdade.</p>
             </details>
             <details>
               <summary>Existe limite de tamanho ou de páginas?</summary>
