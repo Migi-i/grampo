@@ -7,7 +7,7 @@
 <p align="center">
   Caixa de ferramentas de PDF que roda <strong>100% no navegador</strong>: nenhum arquivo é enviado para servidor.
   <br />
-  <a href="https://grampo-weld.vercel.app/"><strong>Usar o Grampo »</strong></a>
+  <a href="https://grampo-pdf.vercel.app/"><strong>Usar o Grampo »</strong></a>
   ·
   <a href="https://github.com/Migi-i/grampo/issues">Reportar problema</a>
   ·
@@ -90,7 +90,7 @@ São **17 ferramentas**, organizadas em cinco categorias, as mesmas do menu drop
 
 ## Como usar
 
-1. Abra [grampo-weld.vercel.app](https://grampo-weld.vercel.app/) (também em [migi-i.github.io/grampo](https://migi-i.github.io/grampo/)).
+1. Abra [grampo-pdf.vercel.app](https://grampo-pdf.vercel.app/) (também em [migi-i.github.io/grampo](https://migi-i.github.io/grampo/)).
 2. Escolha a ferramenta, pela grade ou pelo menu dropdown "Ferramentas", separado por categoria, e solte o arquivo na página, ou teste com o exemplo gerado na hora, sem ter um arquivo em mãos.
 3. Ajuste as opções, processe e baixe o resultado.
 
