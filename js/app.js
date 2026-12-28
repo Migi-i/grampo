@@ -253,7 +253,7 @@
             icon: '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>'
           },
           "editar": {
-            name: "Editar PDF", cat: "Editar", color: "--yellow", soft: "--yellow-soft", kind: "pdf",
+            name: "Editar PDF", cat: "Editar", color: "--gold", soft: "--gold-soft", kind: "pdf",
             desc: "Adicione texto ou imagem às páginas.",
             head: "Escreva um texto ou envie uma imagem e posicione arrastando na prévia.",
             dzTitle: "Solte seu PDF aqui para editar",
