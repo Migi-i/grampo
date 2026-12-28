@@ -27,7 +27,10 @@
           </span>
         </a>
         <nav aria-label="Navegação">
-          <a href="#ferramentas">Ferramentas</a>
+          <span class="menu-wrap">
+            <button type="button" class="menu-btn" id="menu-btn" aria-haspopup="true" aria-expanded="false">Ferramentas <span aria-hidden="true">▾</span></button>
+            <span class="mega-menu hidden" id="mega-menu" role="menu" aria-label="Ferramentas por categoria"></span>
+          </span>
           <a href="#como-funciona">Como funciona</a>
           <a href="#categorias">Categorias</a>
           <a href="#faq">Perguntas</a>
@@ -56,7 +59,7 @@
           <div id="ferramentas">
             <div class="tools-head">
               <h2>Escolha a ferramenta</h2>
-              <p>Dez jeitos de resolver seu PDF — todos rodando aqui, no seu navegador.</p>
+              <p>Dezessete jeitos de resolver seu PDF — todos rodando aqui, no seu navegador.</p>
             </div>
             <div class="tools-grid" id="tools-grid" role="group" aria-label="Ferramentas de PDF"></div>
           </div>

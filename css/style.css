@@ -598,3 +598,36 @@
         position: absolute; transform: translate(-50%, -50%);
         pointer-events: none; user-select: none;
       }
+
+      /* menu dropdown de ferramentas */
+      .menu-wrap { position: relative; }
+      .menu-btn {
+        font: inherit; font-weight: 600; background: none; border: none; cursor: pointer;
+        color: inherit; padding: 0; display: inline-flex; gap: 0.25rem; align-items: center;
+      }
+      .mega-menu {
+        position: absolute; top: calc(100% + 0.9rem); left: 50%; transform: translateX(-38%);
+        display: grid; grid-template-columns: repeat(5, minmax(170px, 1fr)); gap: 1.4rem;
+        background: var(--surface); border: 2px solid var(--ink); border-radius: 14px;
+        box-shadow: 6px 6px 0 var(--shadow); padding: 1.4rem 1.6rem; z-index: 60;
+        width: min(1020px, 94vw); text-align: left;
+      }
+      .mega-menu.hidden { display: none; }
+      .mega-col { display: flex; flex-direction: column; gap: 0.15rem; }
+      .mega-head {
+        font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 0.6rem;
+      }
+      .mega-item {
+        display: flex; align-items: center; gap: 0.6rem; font: inherit; font-size: 0.95rem; font-weight: 600;
+        background: none; border: none; border-radius: 8px; padding: 0.42rem 0.5rem; cursor: pointer;
+        color: var(--ink); text-align: left; width: 100%;
+      }
+      .mega-item:hover, .mega-item:focus-visible { background: var(--c-soft); }
+      .mega-icon {
+        display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none;
+        border-radius: 8px; background: var(--c-soft); color: var(--c);
+      }
+      @media (max-width: 900px) {
+        .mega-menu { grid-template-columns: repeat(2, 1fr); transform: translateX(-30%); max-height: 78vh; overflow: auto; }
+      }

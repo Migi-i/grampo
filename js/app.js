@@ -187,7 +187,7 @@
             icon: '<path d="M10 3 8 21M16 3l-2 18M4 8h17M3 16h17"/>'
           },
           "assinatura": {
-            name: "Assinar PDF", cat: "Editar", color: "--red", soft: "--red-soft", kind: "pdf",
+            name: "Assinar PDF", cat: "Segurança", color: "--red", soft: "--red-soft", kind: "pdf",
             desc: "Desenhe sua assinatura e coloque no documento.",
             head: "Desenhe com o mouse ou o dedo, ou envie uma imagem da assinatura, e posicione onde quiser.",
             dzTitle: "Solte seu PDF aqui para assinar",
@@ -198,7 +198,7 @@
             icon: '<path d="M3 17c3-6 5-9 6-9 1.5 0-1 7 1 7 1.2 0 2.5-4 4-4 1 0 1 3 3 3h4"/><path d="M3 21h18"/>'
           },
           "desbloquear": {
-            name: "Desbloquear PDF", cat: "Organizar", color: "--purple", soft: "--purple-soft", kind: "pdf",
+            name: "Desbloquear PDF", cat: "Segurança", color: "--purple", soft: "--purple-soft", kind: "pdf",
             desc: "Remove a senha e as restrições.",
             head: "Informe a senha, se houver, e baixe uma cópia livre.",
             dzTitle: "Solte seu PDF aqui para desbloquear",
@@ -275,6 +275,42 @@
             icon: '<path d="M5 7V4h14v3"/><path d="M12 4v16"/><path d="M9 20h6"/>'
           }
         };
+
+
+        /* ---------- menu dropdown por categoria ---------- */
+        (function buildMegaMenu() {
+          var order = ["Organizar", "Otimizar", "Converter", "Editar", "Segurança"];
+          var titles = { "Organizar": "Organizar PDF", "Otimizar": "Otimizar PDF", "Converter": "Converter PDF", "Editar": "Editar PDF", "Segurança": "Segurança do PDF" };
+          var menu = $("mega-menu"), btn = $("menu-btn");
+          order.forEach(function (cat) {
+            var col = document.createElement("span");
+            col.className = "mega-col";
+            var head = document.createElement("span");
+            head.className = "mega-head"; head.textContent = titles[cat];
+            col.appendChild(head);
+            Object.keys(TOOLS).forEach(function (key) {
+              var t = TOOLS[key];
+              if (t.cat !== cat) return;
+              var item = document.createElement("button");
+              item.type = "button"; item.className = "mega-item"; item.setAttribute("role", "menuitem");
+              item.style.setProperty("--c", "var(" + t.color + ")");
+              item.style.setProperty("--c-soft", "var(" + t.soft + ")");
+              item.innerHTML = '<span class="mega-icon">' + icon(t.icon, 18) + '</span><span></span>';
+              item.querySelector("span:last-child").textContent = t.name;
+              item.addEventListener("click", function () { closeMenu(); setMode(key, true); });
+              col.appendChild(item);
+            });
+            menu.appendChild(col);
+          });
+          function closeMenu() { menu.classList.add("hidden"); btn.setAttribute("aria-expanded", "false"); }
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var open = menu.classList.toggle("hidden") === false;
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          document.addEventListener("click", function (ev) { if (!menu.contains(ev.target)) closeMenu(); });
+          document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeMenu(); });
+        })();
 
         function buildToolsGrid() {
           var grid = $("tools-grid");
