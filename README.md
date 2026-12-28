@@ -5,7 +5,7 @@
 <h1 align="center">Grampo</h1>
 
 <p align="center">
-  Caixa de ferramentas de PDF que roda <strong>100% no navegador</strong> — nenhum arquivo é enviado para servidor.
+  Caixa de ferramentas de PDF que roda <strong>100% gratuito e que roda 100% no navegador</strong> — nenhum arquivo é enviado para servidor.
   <br />
   <a href="https://migi-i.github.io/grampo/"><strong>Usar o Grampo »</strong></a>
   ·
