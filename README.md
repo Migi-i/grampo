@@ -24,7 +24,7 @@
 ## Sumário
 
 - [Sobre o projeto](#sobre-o-projeto)
-  - [Feito com](#feito-com)
+- [Feito com](#feito-com)
 - [Ferramentas](#ferramentas)
 - [Como usar](#como-usar)
 - [Como rodar localmente](#como-rodar-localmente)
