@@ -12,6 +12,8 @@
         --blue: #2447d6;
         --blue-soft: #e5eaff;
         --yellow: #ffc531;
+          --yellow-soft: #3d3410;
+        --yellow-soft: #fff3cf;
         --green: #147a3d;
         --green-soft: #e0f2e5;
         --purple: #6d28c9;
@@ -631,3 +633,6 @@
       @media (max-width: 900px) {
         .mega-menu { grid-template-columns: repeat(2, 1fr); transform: translateX(-30%); max-height: 78vh; overflow: auto; }
       }
+
+      /* rolagem não esconde títulos atrás do cabeçalho fixo */
+      .tool, section.block, #ferramentas { scroll-margin-top: 92px; }
