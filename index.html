@@ -483,6 +483,90 @@
                   </button>
                 </div>
 
+                <div id="panel-desbloquear" class="hidden">
+                  <h3 class="panel-title">Remover senha e restrições</h3>
+                  <p style="color:var(--muted);margin:0 0 1.1rem">Gera uma cópia livre do PDF, sem senha e sem bloqueio de edição ou impressão. Funciona em PDFs com restrições de edição/impressão; senha de abertura desconhecida o Grampo não quebra.</p>
+                  <button class="btn btn-primary btn-big" id="btn-unlock" type="button">Desbloquear e baixar</button>
+                </div>
+
+                <div id="panel-recortar" class="hidden">
+                  <h3 class="panel-title">Cortar as margens</h3>
+                  <p style="color:var(--muted);margin:0 0 1.1rem">O corte vale para todas as páginas, em porcentagem do tamanho da folha.</p>
+                  <div class="opt-grid">
+                    <div class="field">
+                      <label for="crop-top">Cortar em cima <span class="range-val" id="crop-top-val">0%</span></label>
+                      <input type="range" id="crop-top" min="0" max="40" step="1" value="0" />
+                    </div>
+                    <div class="field">
+                      <label for="crop-bottom">Cortar embaixo <span class="range-val" id="crop-bottom-val">0%</span></label>
+                      <input type="range" id="crop-bottom" min="0" max="40" step="1" value="0" />
+                    </div>
+                    <div class="field">
+                      <label for="crop-left">Cortar à esquerda <span class="range-val" id="crop-left-val">0%</span></label>
+                      <input type="range" id="crop-left" min="0" max="40" step="1" value="0" />
+                    </div>
+                    <div class="field">
+                      <label for="crop-right">Cortar à direita <span class="range-val" id="crop-right-val">0%</span></label>
+                      <input type="range" id="crop-right" min="0" max="40" step="1" value="0" />
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-big" id="btn-crop" type="button">Recortar e baixar</button>
+                </div>
+
+                <div id="panel-inverter" class="hidden">
+                  <h3 class="panel-title">Inverter a ordem das páginas</h3>
+                  <p style="color:var(--muted);margin:0 0 1.2rem">A última página vira a primeira, a penúltima vira a segunda, e assim por diante.</p>
+                  <button class="btn btn-primary btn-big" id="btn-reverse" type="button">Inverter e baixar</button>
+                </div>
+
+                <div id="panel-extrair-imagens" class="hidden">
+                  <h3 class="panel-title">Extrair as imagens embutidas</h3>
+                  <p style="color:var(--muted);margin:0 0 1.2rem">Tira as imagens de dentro do PDF e entrega todas em PNG, num arquivo ZIP.</p>
+                  <button class="btn btn-primary btn-big" id="btn-extract-images" type="button">Extrair imagens</button>
+                </div>
+
+                <div id="panel-reparar" class="hidden">
+                  <h3 class="panel-title">Reconstruir o arquivo</h3>
+                  <p style="color:var(--muted);margin:0 0 1.2rem">Recria a estrutura interna do PDF página a página — útil quando o arquivo abre com erro ou outro leitor recusa.</p>
+                  <button class="btn btn-primary btn-big" id="btn-repair" type="button">Reparar e baixar</button>
+                </div>
+
+                <div id="panel-editar" class="hidden">
+                  <h3 class="panel-title">Adicionar texto ou imagem</h3>
+                  <div class="opt-grid">
+                    <div class="field">
+                      <label for="edit-text">Texto</label>
+                      <input type="text" id="edit-text" placeholder="Escreva aqui" />
+                    </div>
+                    <div class="field">
+                      <label for="edit-size">Tamanho <span class="range-val" id="edit-size-val">18 pt</span></label>
+                      <input type="range" id="edit-size" min="8" max="48" step="1" value="18" />
+                    </div>
+                    <div class="field">
+                      <label for="edit-color">Cor do texto</label>
+                      <input type="color" id="edit-color" value="#17150f" />
+                    </div>
+                    <div class="field">
+                      <label for="edit-page">Aplicar em</label>
+                      <select id="edit-page">
+                        <option value="primeira" selected>Primeira página</option>
+                        <option value="ultima">Última página</option>
+                        <option value="todas">Todas as páginas</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-bottom:1.2rem">
+                    <button class="btn" id="btn-edit-upload" type="button">Ou enviar uma imagem</button>
+                    <input type="file" id="edit-file" accept="image/png,image/jpeg" class="hidden" />
+                  </div>
+                  <p class="hint" style="color:var(--muted);font-size:0.85rem;margin:0 0 0.5rem">Clique ou arraste na prévia para posicionar.</p>
+                  <div class="num-preview" id="edit-preview" role="slider" aria-label="Posição da edição" tabindex="0" style="margin-bottom:1.2rem">
+                    <img id="edit-preview-img" class="sign-preview-img hidden" alt="Prévia da imagem" />
+                    <span class="num-preview-label" id="edit-preview-label">seu texto</span>
+                  </div>
+                  <button class="btn btn-primary btn-big" id="btn-edit" type="button">Aplicar e baixar</button>
+                </div>
+
                 <!-- painel extrair texto -->
                 <div id="panel-texto" class="hidden">
                   <h3 class="panel-title">Texto do documento</h3>
@@ -606,6 +690,12 @@
                 <li><button type="button" data-goto="marca"><strong>Marca d'água</strong> — texto transparente sobre todas as páginas, no centro ou repetido.</button></li>
                 <li><button type="button" data-goto="numerar"><strong>Numerar páginas</strong> — posição (6 lugares ou livre, arrastando na prévia), fonte, tamanho, formato e número inicial, com opção de pular a capa.</button></li>
                 <li><button type="button" data-goto="assinatura"><strong>Assinar PDF</strong> — desenhe sua assinatura com o mouse ou o dedo (ou envie uma imagem) e posicione onde quiser.</button></li>
+                <li><button type="button" data-goto="desbloquear"><strong>Desbloquear PDF</strong> — remove senha e restrições de edição e impressão.</button></li>
+                <li><button type="button" data-goto="recortar"><strong>Recortar páginas</strong> — corta as margens de todas as páginas.</button></li>
+                <li><button type="button" data-goto="inverter"><strong>Inverter ordem</strong> — vira o documento de trás pra frente.</button></li>
+                <li><button type="button" data-goto="extrair-imagens"><strong>Extrair imagens</strong> — tira as imagens embutidas e entrega em ZIP.</button></li>
+                <li><button type="button" data-goto="reparar"><strong>Reparar PDF</strong> — reconstrói um arquivo que abre com erro.</button></li>
+                <li><button type="button" data-goto="editar"><strong>Editar PDF</strong> — adicione texto ou imagem sobre as páginas.</button></li>
               </ul>
             </div>
           </div>

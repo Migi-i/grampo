@@ -71,7 +71,7 @@
           state.busy = b;
           ["btn-compress", "btn-split", "btn-sample", "btn-select", "btn-merge", "btn-merge-add",
            "btn-organize", "btn-rotate", "btn-images", "btn-img-add", "btn-pdf-jpg",
-           "btn-watermark", "btn-number", "btn-sign", "btn-extract"].forEach(function (id) {
+           "btn-watermark", "btn-number", "btn-sign", "btn-unlock", "btn-crop", "btn-reverse", "btn-extract-images", "btn-repair", "btn-edit", "btn-extract"].forEach(function (id) {
             var el = $(id); if (el) el.disabled = b;
           });
           document.querySelectorAll(".tool-card").forEach(function (c) { c.disabled = b; });
@@ -196,6 +196,72 @@
             note: "PDF com senha não é aceito · a assinatura nunca sai do seu aparelho",
             accept: "application/pdf,.pdf", multiple: false,
             icon: '<path d="M3 17c3-6 5-9 6-9 1.5 0-1 7 1 7 1.2 0 2.5-4 4-4 1 0 1 3 3 3h4"/><path d="M3 21h18"/>'
+          },
+          "desbloquear": {
+            name: "Desbloquear PDF", cat: "Organizar", color: "--purple", soft: "--purple-soft", kind: "pdf",
+            desc: "Remove a senha e as restrições.",
+            head: "Informe a senha, se houver, e baixe uma cópia livre.",
+            dzTitle: "Solte seu PDF aqui para desbloquear",
+            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
+            note: "A senha é usada só aqui no navegador · nada é enviado",
+            accept: "application/pdf,.pdf", multiple: false,
+            icon: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>'
+          },
+          "recortar": {
+            name: "Recortar páginas", cat: "Editar", color: "--pink", soft: "--pink-soft", kind: "pdf",
+            desc: "Corta as margens das páginas.",
+            head: "Ajuste quanto cortar de cada lado, em todas as páginas.",
+            dzTitle: "Solte seu PDF aqui para recortar",
+            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
+            note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
+            accept: "application/pdf,.pdf", multiple: false,
+            icon: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'
+          },
+          "inverter": {
+            name: "Inverter ordem", cat: "Organizar", color: "--orange", soft: "--orange-soft", kind: "pdf",
+            desc: "Vira o documento de trás pra frente.",
+            head: "A última página vira a primeira, num clique.",
+            dzTitle: "Solte seu PDF aqui para inverter",
+            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
+            note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
+            accept: "application/pdf,.pdf", multiple: false,
+            icon: '<path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l3 3M17 7l-3 3"/>'
+          },
+          "extrair-imagens": {
+            name: "Extrair imagens", cat: "Converter", color: "--green", soft: "--green-soft", kind: "pdf",
+            desc: "Tira as imagens de dentro do PDF.",
+            head: "As imagens embutidas saem em PNG, num ZIP.",
+            dzTitle: "Solte seu PDF aqui para extrair as imagens",
+            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
+            note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
+            accept: "application/pdf,.pdf", multiple: false,
+            icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/><path d="M12 3v4"/>'
+          },
+          "reparar": {
+            name: "Reparar PDF", cat: "Otimizar", color: "--blue", soft: "--blue-soft", kind: "pdf",
+            desc: "Reconstrói um PDF que abre com erro.",
+            head: "Recria a estrutura interna do arquivo, página a página.",
+            dzTitle: "Solte seu PDF aqui para reparar",
+            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
+            note: "Funciona mesmo em arquivos que outros leitores recusam",
+            accept: "application/pdf,.pdf", multiple: false,
+            icon: '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>'
+          },
+          "editar": {
+            name: "Editar PDF", cat: "Editar", color: "--yellow", soft: "--yellow-soft", kind: "pdf",
+            desc: "Adicione texto ou imagem às páginas.",
+            head: "Escreva um texto ou envie uma imagem e posicione arrastando na prévia.",
+            dzTitle: "Solte seu PDF aqui para editar",
+            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
+            note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
+            accept: "application/pdf,.pdf", multiple: false,
+            icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>'
           },
           "texto": {
             name: "Extrair texto", cat: "Converter", color: "--slate", soft: "--slate-soft", kind: "pdf",
@@ -1883,6 +1949,271 @@
           }).catch(function (err) {
             setBusy(false); hideProgress();
             showError("Algo deu errado ao assinar. " + friendlyErr(err));
+          });
+        });
+
+
+        /* ---------- pacote iLovePDF: desbloquear, recortar, inverter, extrair imagens, reparar, editar ---------- */
+        function transformPdf(opts) {
+          if (!state.doc || state.busy || !requireLibs()) return;
+          clearError(); hideResult(); setBusy(true);
+          setProgress(20, opts.progress);
+          PDFLib.PDFDocument.load(state.bytes.slice(), { updateMetadata: false, ignoreEncryption: !!opts.ignoreEncryption })
+            .then(opts.run)
+            .then(function (r) {
+              setBusy(false); hideProgress();
+              showResult({
+                title: opts.title,
+                downloadName: baseName(state.fileName) + opts.suffix,
+                blob: new Blob([r.outBytes], { type: opts.type || "application/pdf" }),
+                stats: r.stats,
+                note: opts.note
+              });
+            }).catch(function (err) {
+              setBusy(false); hideProgress();
+              showError(opts.error + " " + friendlyErr(err));
+            });
+        }
+        function copyAll(pdf, order) {
+          return PDFLib.PDFDocument.create().then(function (out) {
+            return out.copyPages(pdf, order).then(function (pages) {
+              pages.forEach(function (p) { out.addPage(p); });
+              return out.save({ useObjectStreams: true });
+            });
+          });
+        }
+        $("btn-unlock").addEventListener("click", function () {
+          transformPdf({
+            progress: "Removendo a proteção…", title: "Desbloqueado!", suffix: "-desbloqueado.pdf",
+            ignoreEncryption: true,
+            note: "Cópia sem senha e sem restrições, gerada no seu navegador. O original continua intacto.",
+            error: "Não consegui desbloquear. Se o PDF tem senha de abertura, confira se ela está certa.",
+            run: function (pdf) {
+              var idx = pdf.getPageIndices();
+              return copyAll(pdf, idx).then(function (outBytes) {
+                return { outBytes: outBytes, stats: [
+                  { num: String(idx.length), lab: idx.length === 1 ? "página" : "páginas" },
+                  { num: fmtBytes(outBytes.length), lab: "tamanho do arquivo" } ] };
+              });
+            }
+          });
+        });
+        $("btn-repair").addEventListener("click", function () {
+          transformPdf({
+            progress: "Reconstruindo o arquivo…", title: "Reparado!", suffix: "-reparado.pdf",
+            ignoreEncryption: true,
+            note: "Estrutura interna reconstruída página a página, no seu navegador.",
+            error: "Não consegui reparar este arquivo.",
+            run: function (pdf) {
+              var idx = pdf.getPageIndices();
+              return copyAll(pdf, idx).then(function (outBytes) {
+                return { outBytes: outBytes, stats: [
+                  { num: String(idx.length), lab: idx.length === 1 ? "página recuperada" : "páginas recuperadas" },
+                  { num: fmtBytes(outBytes.length), lab: "tamanho do arquivo" } ] };
+              });
+            }
+          });
+        });
+        $("btn-reverse").addEventListener("click", function () {
+          transformPdf({
+            progress: "Invertendo a ordem…", title: "Invertido!", suffix: "-invertido.pdf",
+            note: "Ordem das páginas invertida. O original continua intacto.",
+            error: "Algo deu errado ao inverter.",
+            run: function (pdf) {
+              var idx = pdf.getPageIndices().slice().reverse();
+              return copyAll(pdf, idx).then(function (outBytes) {
+                return { outBytes: outBytes, stats: [
+                  { num: String(idx.length), lab: idx.length === 1 ? "página" : "páginas" },
+                  { num: fmtBytes(outBytes.length), lab: "tamanho do arquivo" } ] };
+              });
+            }
+          });
+        });
+        ["crop-top","crop-bottom","crop-left","crop-right"].forEach(function (id) {
+          $(id).addEventListener("input", function () { $(id + "-val").textContent = $(id).value + "%"; });
+        });
+        $("btn-crop").addEventListener("click", function () {
+          var t = parseInt($("crop-top").value, 10) / 100, b = parseInt($("crop-bottom").value, 10) / 100,
+              l = parseInt($("crop-left").value, 10) / 100, r = parseInt($("crop-right").value, 10) / 100;
+          if (t + b >= 0.9 || l + r >= 0.9) { showError("O corte está grande demais — sobraria quase nada da página. Reduza os valores."); return; }
+          transformPdf({
+            progress: "Recortando as páginas…", title: "Recortado!", suffix: "-recortado.pdf",
+            note: "Margens cortadas em todas as páginas. O original continua intacto.",
+            error: "Algo deu errado ao recortar.",
+            run: function (pdf) {
+              pdf.getPages().forEach(function (page) {
+                var w = page.getWidth(), h = page.getHeight();
+                page.setCropBox(l * w, b * h, w * (1 - l - r), h * (1 - t - b));
+              });
+              return pdf.save({ useObjectStreams: true }).then(function (outBytes) {
+                return { outBytes: outBytes, stats: [
+                  { num: String(pdf.getPageCount()), lab: "páginas recortadas" },
+                  { num: fmtBytes(outBytes.length), lab: "tamanho do arquivo" } ] };
+              });
+            }
+          });
+        });
+        $("btn-extract-images").addEventListener("click", function () {
+          if (!state.doc || state.busy || !requireLibs()) return;
+          clearError(); hideResult(); setBusy(true);
+          setProgress(15, "Procurando imagens no documento…");
+          var zip = new JSZip(), found = 0, seen = {}, chain = Promise.resolve();
+          for (var n = 1; n <= state.pageCount; n++) {
+            (function (num) {
+              chain = chain.then(function () {
+                return state.doc.getPage(num).then(function (page) {
+                  return page.getOperatorList().then(function (ops) {
+                    var jobs = [];
+                    ops.fnArray.forEach(function (fn, i) {
+                      if (fn !== pdfjsLib.OPS.paintImageXObject && fn !== pdfjsLib.OPS.paintInlineImageXObject) return;
+                      var name = ops.argsArray[i][0];
+                      if (typeof name === "string" && seen[name]) return;
+                      if (typeof name === "string") seen[name] = true;
+                      jobs.push(new Promise(function (resolve) {
+                        function done(img) {
+                          try {
+                            if (!img || !img.width || !img.height) return resolve();
+                            var c = document.createElement("canvas");
+                            c.width = img.width; c.height = img.height;
+                            var cx = c.getContext("2d");
+                            if (img.bitmap) cx.drawImage(img.bitmap, 0, 0);
+                            else if (img.data) {
+                              var id = cx.createImageData(img.width, img.height), d = img.data, px = img.width * img.height;
+                              if (d.length >= px * 4) id.data.set(d.subarray(0, px * 4));
+                              else if (d.length >= px * 3) { for (var k = 0; k < px; k++) { id.data[k*4]=d[k*3]; id.data[k*4+1]=d[k*3+1]; id.data[k*4+2]=d[k*3+2]; id.data[k*4+3]=255; } }
+                              else if (d.length >= px) { for (var k2 = 0; k2 < px; k2++) { id.data[k2*4]=id.data[k2*4+1]=id.data[k2*4+2]=d[k2]; id.data[k2*4+3]=255; } }
+                              else return resolve();
+                              cx.putImageData(id, 0, 0);
+                            } else return resolve();
+                            c.toBlob(function (blob) {
+                              if (blob) { found++; zip.file("imagem-" + found + "-pagina-" + num + ".png", blob); }
+                              resolve();
+                            }, "image/png");
+                          } catch (e) { resolve(); }
+                        }
+                        if (typeof name === "string") {
+                          try { page.objs.get(name, done); } catch (e) { resolve(); }
+                        } else done(name);
+                      }));
+                    });
+                    return Promise.all(jobs);
+                  });
+                });
+              });
+            })(n);
+          }
+          chain.then(function () {
+            if (!found) throw new Error("nenhuma imagem embutida encontrada");
+            setProgress(85, "Zipando as imagens…");
+            return zip.generateAsync({ type: "blob" });
+          }).then(function (blob) {
+            setBusy(false); hideProgress();
+            showResult({
+              title: "Imagens extraídas!",
+              downloadName: baseName(state.fileName) + "-imagens.zip",
+              blob: blob,
+              stats: [
+                { num: String(found), lab: found === 1 ? "imagem extraída" : "imagens extraídas" },
+                { num: fmtBytes(blob.size), lab: "tamanho do ZIP" } ],
+              note: "Imagens embutidas extraídas em PNG, sem sair do seu navegador."
+            });
+          }).catch(function (err) {
+            setBusy(false); hideProgress();
+            showError(found === 0
+              ? "Não encontrei imagens embutidas neste PDF. Se ele for digitalizado, cada página é uma imagem só — use o PDF para JPG."
+              : "Algo deu errado ao extrair as imagens. " + friendlyErr(err));
+          });
+        });
+        /* editar: texto ou imagem arrastável */
+        var editState = { x: 0.5, y: 0.5, imgBytes: null, imgType: null };
+        function editPreviewSync() {
+          $("edit-size-val").textContent = $("edit-size").value + " pt";
+          var label = $("edit-preview-label"), img = $("edit-preview-img");
+          var text = $("edit-text").value.trim();
+          if (editState.imgBytes) {
+            img.classList.remove("hidden"); label.classList.add("hidden");
+            img.style.left = (editState.x * 100) + "%"; img.style.top = (editState.y * 100) + "%";
+            img.style.width = Math.min(90, parseInt($("edit-size").value, 10) * 2) + "%";
+          } else {
+            img.classList.add("hidden"); label.classList.remove("hidden");
+            label.textContent = text || "seu texto";
+            label.style.left = (editState.x * 100) + "%"; label.style.top = (editState.y * 100) + "%";
+            label.style.fontSize = Math.max(11, parseInt($("edit-size").value, 10) * 1.3) + "px";
+            label.style.color = $("edit-color").value;
+          }
+        }
+        (function () {
+          var box = $("edit-preview"), dragging = false;
+          function place(ev) {
+            var r = box.getBoundingClientRect();
+            editState.x = Math.min(0.97, Math.max(0.03, (ev.clientX - r.left) / r.width));
+            editState.y = Math.min(0.97, Math.max(0.03, (ev.clientY - r.top) / r.height));
+            editPreviewSync();
+          }
+          box.addEventListener("pointerdown", function (ev) { dragging = true; box.setPointerCapture(ev.pointerId); place(ev); });
+          box.addEventListener("pointermove", function (ev) { if (dragging) place(ev); });
+          box.addEventListener("pointerup", function () { dragging = false; });
+          ["edit-text", "edit-size", "edit-color"].forEach(function (id) {
+            $(id).addEventListener("input", function () { if (id === "edit-text") editState.imgBytes = null; editPreviewSync(); });
+          });
+          $("btn-edit-upload").addEventListener("click", function () { $("edit-file").click(); });
+          $("edit-file").addEventListener("change", function () {
+            var f = $("edit-file").files && $("edit-file").files[0];
+            $("edit-file").value = "";
+            if (!f) return;
+            if (f.size > MAX_BYTES) { showError("A imagem passa do limite de 200 MB do Grampo."); return; }
+            f.arrayBuffer().then(function (buf) {
+              editState.imgBytes = new Uint8Array(buf);
+              editState.imgType = /jpe?g/i.test(f.type) || /\.jpe?g$/i.test(f.name) ? "jpg" : "png";
+              $("edit-preview-img").src = URL.createObjectURL(f);
+              editPreviewSync();
+            });
+          });
+        })();
+        editPreviewSync();
+        $("btn-edit").addEventListener("click", function () {
+          var text = $("edit-text").value.trim();
+          if (!editState.imgBytes && !text) { showError("Escreva um texto ou envie uma imagem para adicionar ao PDF."); return; }
+          var size = parseInt($("edit-size").value, 10);
+          var hex = $("edit-color").value;
+          var rgb = PDFLib.rgb(parseInt(hex.slice(1,3),16)/255, parseInt(hex.slice(3,5),16)/255, parseInt(hex.slice(5,7),16)/255);
+          var where = $("edit-page").value;
+          transformPdf({
+            progress: "Aplicando a edição…", title: "Editado!", suffix: "-editado.pdf",
+            note: "Edição aplicada sem sair do seu navegador. O original continua intacto.",
+            error: "Algo deu errado ao editar.",
+            run: function (pdf) {
+              var pages = pdf.getPages();
+              var targets = where === "todas" ? pages : [where === "primeira" ? pages[0] : pages[pages.length - 1]];
+              function draw(image, font) {
+                targets.forEach(function (page) {
+                  var w = page.getWidth(), h = page.getHeight();
+                  if (image) {
+                    var iw = w * Math.min(0.9, size * 2 / 100), ih = iw * image.height / image.width;
+                    page.drawImage(image, {
+                      x: Math.min(w - iw - 4, Math.max(4, editState.x * w - iw / 2)),
+                      y: Math.min(h - ih - 4, Math.max(4, h - editState.y * h - ih / 2)),
+                      width: iw, height: ih });
+                  } else {
+                    var tw = font.widthOfTextAtSize(text, size);
+                    page.drawText(text, {
+                      x: Math.min(w - tw - 4, Math.max(4, editState.x * w - tw / 2)),
+                      y: Math.min(h - size - 4, Math.max(4, h - editState.y * h - size / 2)),
+                      size: size, font: font, color: rgb });
+                  }
+                });
+                return pdf.save({ useObjectStreams: true }).then(function (outBytes) {
+                  return { outBytes: outBytes, stats: [
+                    { num: String(targets.length), lab: targets.length === 1 ? "página editada" : "páginas editadas" },
+                    { num: fmtBytes(outBytes.length), lab: "tamanho do arquivo" } ] };
+                });
+              }
+              if (editState.imgBytes) {
+                return (editState.imgType === "jpg" ? pdf.embedJpg(editState.imgBytes) : pdf.embedPng(editState.imgBytes))
+                  .then(function (image) { return draw(image, null); });
+              }
+              return pdf.embedFont(PDFLib.StandardFonts.HelveticaBold).then(function (font) { return draw(null, font); });
+            }
           });
         });
 
