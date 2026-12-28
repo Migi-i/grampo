@@ -587,3 +587,14 @@
         border: 1.5px solid var(--ink); border-radius: 6px; padding: 0.05rem 0.45rem;
         pointer-events: none; user-select: none; white-space: nowrap;
       }
+
+      /* quadro de assinatura */
+      .sign-canvas {
+        width: 100%; max-width: 640px; aspect-ratio: 900 / 320; display: block;
+        background: #fff; border: 2px dashed var(--ink); border-radius: 10px;
+        cursor: crosshair; touch-action: none;
+      }
+      .sign-preview-img {
+        position: absolute; transform: translate(-50%, -50%);
+        pointer-events: none; user-select: none;
+      }

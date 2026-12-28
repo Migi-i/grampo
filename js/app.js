@@ -71,7 +71,7 @@
           state.busy = b;
           ["btn-compress", "btn-split", "btn-sample", "btn-select", "btn-merge", "btn-merge-add",
            "btn-organize", "btn-rotate", "btn-images", "btn-img-add", "btn-pdf-jpg",
-           "btn-watermark", "btn-number", "btn-extract"].forEach(function (id) {
+           "btn-watermark", "btn-number", "btn-sign", "btn-extract"].forEach(function (id) {
             var el = $(id); if (el) el.disabled = b;
           });
           document.querySelectorAll(".tool-card").forEach(function (c) { c.disabled = b; });
@@ -185,6 +185,17 @@
             note: "PDF com senha não é aceito · o arquivo original nunca é alterado",
             accept: "application/pdf,.pdf", multiple: false,
             icon: '<path d="M10 3 8 21M16 3l-2 18M4 8h17M3 16h17"/>'
+          },
+          "assinatura": {
+            name: "Assinar PDF", cat: "Editar", color: "--red", soft: "--red-soft", kind: "pdf",
+            desc: "Desenhe sua assinatura e coloque no documento.",
+            head: "Desenhe com o mouse ou o dedo, ou envie uma imagem da assinatura, e posicione onde quiser.",
+            dzTitle: "Solte seu PDF aqui para assinar",
+            dzText: "ou selecione do seu aparelho — ele é processado aqui mesmo, sem sair da página.",
+            select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
+            note: "PDF com senha não é aceito · a assinatura nunca sai do seu aparelho",
+            accept: "application/pdf,.pdf", multiple: false,
+            icon: '<path d="M3 17c3-6 5-9 6-9 1.5 0-1 7 1 7 1.2 0 2.5-4 4-4 1 0 1 3 3 3h4"/><path d="M3 21h18"/>'
           },
           "texto": {
             name: "Extrair texto", cat: "Converter", color: "--slate", soft: "--slate-soft", kind: "pdf",
@@ -1736,6 +1747,142 @@
           }).catch(function (err) {
             setBusy(false); hideProgress();
             showError("Algo deu errado ao numerar. " + friendlyErr(err));
+          });
+        });
+
+        /* ---------- assinar PDF ---------- */
+        var sign = { drawn: false, imgBytes: null, imgType: null, x: 0.5, y: 0.82 };
+        (function () {
+          var canvas = $("sign-canvas"), ctx = canvas.getContext("2d"), drawing = false, last = null;
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          function pos(ev) {
+            var r = canvas.getBoundingClientRect();
+            return { x: (ev.clientX - r.left) * canvas.width / r.width, y: (ev.clientY - r.top) * canvas.height / r.height };
+          }
+          canvas.addEventListener("pointerdown", function (ev) {
+            drawing = true; last = pos(ev); canvas.setPointerCapture(ev.pointerId);
+            ctx.strokeStyle = $("sign-color").value;
+            ctx.lineWidth = parseFloat($("sign-width").value) * 2;
+            ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + 0.1, last.y + 0.1); ctx.stroke();
+            sign.drawn = true; sign.imgBytes = null; signPreviewSync();
+          });
+          canvas.addEventListener("pointermove", function (ev) {
+            if (!drawing) return;
+            var p = pos(ev);
+            ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+            last = p;
+          });
+          ["pointerup", "pointercancel"].forEach(function (e) {
+            canvas.addEventListener(e, function () { drawing = false; signPreviewSync(); });
+          });
+          $("btn-sign-clear").addEventListener("click", function () {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sign.drawn = false; sign.imgBytes = null; signPreviewSync();
+          });
+          $("btn-sign-upload").addEventListener("click", function () { $("sign-file").click(); });
+          $("sign-file").addEventListener("change", function () {
+            var f = $("sign-file").files && $("sign-file").files[0];
+            $("sign-file").value = "";
+            if (!f) return;
+            if (f.size > MAX_BYTES) { showError("A imagem passa do limite de 200 MB do Grampo."); return; }
+            f.arrayBuffer().then(function (buf) {
+              sign.imgBytes = new Uint8Array(buf);
+              sign.imgType = /jpe?g/i.test(f.type) || /\.jpe?g$/i.test(f.name) ? "jpg" : "png";
+              sign.drawn = false;
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              var url = URL.createObjectURL(f);
+              var im = new Image();
+              im.onload = function () { ctx.drawImage(im, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); signPreviewSync(); };
+              im.src = url;
+            });
+          });
+          var box = $("sign-preview"), dragging = false;
+          function place(ev) {
+            var r = box.getBoundingClientRect();
+            sign.x = Math.min(0.95, Math.max(0.05, (ev.clientX - r.left) / r.width));
+            sign.y = Math.min(0.97, Math.max(0.03, (ev.clientY - r.top) / r.height));
+            signPreviewSync();
+          }
+          box.addEventListener("pointerdown", function (ev) { dragging = true; box.setPointerCapture(ev.pointerId); place(ev); });
+          box.addEventListener("pointermove", function (ev) { if (dragging) place(ev); });
+          box.addEventListener("pointerup", function () { dragging = false; });
+          box.addEventListener("keydown", function (ev) {
+            var step = ev.shiftKey ? 0.05 : 0.01, used = true;
+            if (ev.key === "ArrowLeft") sign.x -= step;
+            else if (ev.key === "ArrowRight") sign.x += step;
+            else if (ev.key === "ArrowUp") sign.y -= step;
+            else if (ev.key === "ArrowDown") sign.y += step;
+            else used = false;
+            if (used) { ev.preventDefault(); signPreviewSync(); }
+          });
+          ["sign-width", "sign-size"].forEach(function (id) { $(id).addEventListener("input", signPreviewSync); });
+        })();
+        function signPreviewSync() {
+          $("sign-width-val").textContent = $("sign-width").value;
+          $("sign-size-val").textContent = $("sign-size").value + "% da página";
+          var img = $("sign-preview-img"), label = $("sign-preview-label");
+          var has = sign.drawn || sign.imgBytes;
+          if (has) {
+            img.src = $("sign-canvas").toDataURL("image/png");
+            img.classList.remove("hidden"); label.classList.add("hidden");
+          } else {
+            img.classList.add("hidden"); label.classList.remove("hidden");
+          }
+          [img, label].forEach(function (el) {
+            el.style.left = (sign.x * 100) + "%";
+            el.style.top = (sign.y * 100) + "%";
+          });
+          img.style.width = $("sign-size").value + "%";
+        }
+        signPreviewSync();
+        $("btn-sign").addEventListener("click", function () {
+          if (!state.doc || state.busy || !requireLibs()) return;
+          if (!sign.drawn && !sign.imgBytes) { showError("Desenhe sua assinatura no quadro ou envie uma imagem dela antes de assinar."); return; }
+          clearError(); hideResult(); setBusy(true);
+          setProgress(20, "Assinando o documento…");
+          var where = $("sign-page").value;
+          var widthPct = parseInt($("sign-size").value, 10) / 100;
+          var canvas = $("sign-canvas");
+          var pngPromise = sign.imgBytes
+            ? Promise.resolve({ bytes: sign.imgBytes, type: sign.imgType })
+            : new Promise(function (resolve) {
+                canvas.toBlob(function (blob) {
+                  blob.arrayBuffer().then(function (buf) { resolve({ bytes: new Uint8Array(buf), type: "png" }); });
+                }, "image/png");
+              });
+          Promise.all([PDFLib.PDFDocument.load(state.bytes.slice(), { updateMetadata: false }), pngPromise]).then(function (res) {
+            var pdf = res[0], sig = res[1];
+            var embed = sig.type === "jpg" ? pdf.embedJpg(sig.bytes) : pdf.embedPng(sig.bytes);
+            return embed.then(function (image) {
+              var pages = pdf.getPages();
+              var targets = where === "todas" ? pages : [where === "primeira" ? pages[0] : pages[pages.length - 1]];
+              targets.forEach(function (page) {
+                var w = page.getWidth(), h = page.getHeight();
+                var iw = w * widthPct, ih = iw * image.height / image.width;
+                var x = Math.min(w - iw - 4, Math.max(4, sign.x * w - iw / 2));
+                var y = Math.min(h - ih - 4, Math.max(4, h - sign.y * h - ih / 2));
+                page.drawImage(image, { x: x, y: y, width: iw, height: ih });
+              });
+              setProgress(85, "Gravando o novo arquivo…");
+              return pdf.save({ useObjectStreams: true }).then(function (outBytes) {
+                return { outBytes: outBytes, count: targets.length };
+              });
+            });
+          }).then(function (r) {
+            setBusy(false); hideProgress();
+            showResult({
+              title: "Assinado!",
+              downloadName: baseName(state.fileName) + "-assinado.pdf",
+              blob: new Blob([r.outBytes], { type: "application/pdf" }),
+              stats: [
+                { num: String(r.count), lab: r.count === 1 ? "página assinada" : "páginas assinadas" },
+                { num: fmtBytes(r.outBytes.length), lab: "tamanho do arquivo" }
+              ],
+              note: "Assinatura aplicada sem sair do seu navegador. O original continua intacto."
+            });
+          }).catch(function (err) {
+            setBusy(false); hideProgress();
+            showError("Algo deu errado ao assinar. " + friendlyErr(err));
           });
         });
 

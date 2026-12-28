@@ -436,6 +436,53 @@
                   </button>
                 </div>
 
+<!-- painel assinatura -->
+                <div id="panel-assinatura" class="hidden">
+                  <h3 class="panel-title">Sua assinatura</h3>
+                  <p style="color:var(--muted);margin:0 0 0.8rem">Desenhe com o mouse ou o dedo no quadro abaixo — ou envie uma imagem da sua assinatura já digitalizada. Nada sai do seu aparelho.</p>
+                  <canvas id="sign-canvas" class="sign-canvas" width="900" height="320" aria-label="Quadro para desenhar a assinatura"></canvas>
+                  <div class="opt-grid" style="margin-top:1rem">
+                    <div class="field">
+                      <label for="sign-color">Cor da caneta</label>
+                      <select id="sign-color">
+                        <option value="#1a1a2e" selected>Azul escuro</option>
+                        <option value="#111111">Preto</option>
+                        <option value="#1d4ed8">Azul</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="sign-width">Espessura <span class="range-val" id="sign-width-val">3</span></label>
+                      <input type="range" id="sign-width" min="1" max="8" step="0.5" value="3" />
+                    </div>
+                    <div class="field">
+                      <label for="sign-page">Assinar em</label>
+                      <select id="sign-page">
+                        <option value="ultima" selected>Última página</option>
+                        <option value="primeira">Primeira página</option>
+                        <option value="todas">Todas as páginas</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="sign-size">Largura da assinatura <span class="range-val" id="sign-size-val">35% da página</span></label>
+                      <input type="range" id="sign-size" min="10" max="80" step="1" value="35" />
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-bottom:1.2rem">
+                    <button class="btn" id="btn-sign-clear" type="button">Limpar desenho</button>
+                    <button class="btn" id="btn-sign-upload" type="button">Enviar imagem da assinatura</button>
+                    <input type="file" id="sign-file" accept="image/png,image/jpeg" class="hidden" />
+                  </div>
+                  <p class="hint" style="color:var(--muted);font-size:0.85rem;margin:0 0 0.5rem">Clique ou arraste na prévia para posicionar a assinatura.</p>
+                  <div class="num-preview" id="sign-preview" role="slider" aria-label="Posição da assinatura" tabindex="0">
+                    <img id="sign-preview-img" class="sign-preview-img hidden" alt="Prévia da assinatura" />
+                    <span class="num-preview-label" id="sign-preview-label">assinatura</span>
+                  </div>
+                  <button class="btn btn-primary btn-big" id="btn-sign" type="button" style="margin-top:1.2rem">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-6 5-9 6-9 1.5 0-1 7 1 7 1.2 0 2.5-4 4-4 1 0 1 3 3 3h4"/><path d="M3 21h18"/></svg>
+                    Assinar e baixar
+                  </button>
+                </div>
+
                 <!-- painel extrair texto -->
                 <div id="panel-texto" class="hidden">
                   <h3 class="panel-title">Texto do documento</h3>
@@ -558,6 +605,7 @@
               <ul class="cat-tools">
                 <li><button type="button" data-goto="marca"><strong>Marca d'água</strong> — texto transparente sobre todas as páginas, no centro ou repetido.</button></li>
                 <li><button type="button" data-goto="numerar"><strong>Numerar páginas</strong> — posição (6 lugares ou livre, arrastando na prévia), fonte, tamanho, formato e número inicial, com opção de pular a capa.</button></li>
+                <li><button type="button" data-goto="assinatura"><strong>Assinar PDF</strong> — desenhe sua assinatura com o mouse ou o dedo (ou envie uma imagem) e posicione onde quiser.</button></li>
               </ul>
             </div>
           </div>
