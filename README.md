@@ -30,6 +30,7 @@
 - [Como rodar localmente](#como-rodar-localmente)
 - [Estrutura](#estrutura)
 - [Testes](#testes)
+- [Segurança](#segurança)
 - [Roteiro](#roteiro)
 - [Contribuindo](#contribuindo)
 - [Licença](#licença)
@@ -56,37 +57,41 @@ Bibliotecas em `js/vendor/`, sem depender de CDN: [pdf-lib](https://pdf-lib.js.o
 
 ## Ferramentas
 
-**Organizar**
+São **17 ferramentas**, organizadas em cinco categorias — as mesmas do menu dropdown "Ferramentas" no cabeçalho do site e da grade da página inicial.
+
+**Organizar PDF**
 - Juntar PDF — vários arquivos, com reordenação antes de juntar
 - Separar PDF — extrair páginas, um PDF por página (ZIP), por intervalos ou a cada N páginas
 - Organizar páginas — reordenar e remover pelas miniaturas
 - Girar PDF — por página ou o documento inteiro
+- Inverter ordem — vira o documento de trás pra frente
 
-**Otimizar**
+**Otimizar PDF**
 - Comprimir PDF — três níveis (Leve, Equilibrado, Forte), com comparativo de tamanho antes/depois, e a garantia de nunca entregar um arquivo maior que o original
+- Reparar PDF — reconstrói a estrutura de um arquivo que abre com erro
 
-**Converter**
+**Converter PDF**
 - Imagens para PDF — JPG, PNG, WebP e GIF, com tamanho de página e margem
 - PDF para JPG — 96, 150 ou 300 dpi, download em ZIP
+- Extrair imagens — imagens embutidas em PNG, num ZIP
 - Extrair texto — gera um `.txt`, com prévia e botão de copiar
 
-**Editar**
+**Editar PDF**
 - Marca d'água — texto, tamanho, transparência, inclinação, cor, no centro ou repetida
-- Desbloquear PDF — remove senha e restrições de edição/impressão (não quebra senhas)
+- Numerar páginas — posição nas 4 pontas, centralizada no topo/embaixo ou livre (arrastando numa prévia real da página), fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato, número inicial e opção de pular a capa
 - Recortar páginas — corta as margens de todas as páginas, por lado
-- Inverter ordem — vira o documento de trás pra frente
-- Extrair imagens — imagens embutidas em PNG, num ZIP
-- Reparar PDF — reconstrói a estrutura de um arquivo que abre com erro
-- Editar PDF — adicionar texto ou imagem sobre as páginas, arrastando na prévia
-- Assinar PDF — desenhe a assinatura com o mouse ou o dedo (cor e espessura da caneta) ou envie uma imagem dela, posicione arrastando numa prévia e aplique na primeira, última ou em todas as páginas
-- Numerar páginas — posição nas 4 pontas, centralizada no topo/embaixo ou livre (arrastando numa prévia da página), fonte (Helvetica, Times ou Courier, com negrito), tamanho de 8 a 32 pt, formato, número inicial e opção de pular a capa
+- Editar PDF — adicionar texto (tamanho e cor) ou imagem sobre as páginas, arrastando numa prévia real da página
+
+**Segurança do PDF**
+- Assinar PDF — desenhe a assinatura com o mouse ou o dedo (cor e espessura da caneta) ou envie uma imagem dela, posicione arrastando numa prévia real da página e aplique na primeira, última ou em todas as páginas. É assinatura visual, não certificado digital gov.br/ICP-Brasil
+- Desbloquear PDF — remove restrições de edição/impressão (não quebra senhas de abertura desconhecidas)
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 ## Como usar
 
 1. Abra [migi-i.github.io/grampo](https://migi-i.github.io/grampo/).
-2. Escolha a ferramenta e solte o arquivo na página — ou teste com o exemplo gerado na hora, sem ter um arquivo em mãos.
+2. Escolha a ferramenta — pela grade ou pelo menu dropdown "Ferramentas", separado por categoria — e solte o arquivo na página — ou teste com o exemplo gerado na hora, sem ter um arquivo em mãos.
 3. Ajuste as opções, processe e baixe o resultado.
 
 O documento carregado acompanha você ao trocar de ferramenta, então dá pra juntar, organizar e comprimir na sequência sem enviar o arquivo de novo.
@@ -135,13 +140,24 @@ node --test tests/smoke.test.mjs
 
 Os testes conferem a estrutura do projeto, o limite de 200 MB, a garantia de que a compressão nunca entrega um arquivo maior que o original, a ausência de chamadas de rede no código da ferramenta e o funcionamento do pdf-lib. Eles rodam automaticamente a cada push, pelo GitHub Actions.
 
+Em 28/12/2026, um teste rigoroso exercitou as **17 ferramentas** no site ao vivo com os exemplos da página: todas geraram resultado e download válido (17/17), incluindo o menu dropdown e um caso de erro sem arquivo.
+
+## Segurança
+
+- Nenhum arquivo é enviado para servidor: todo o processamento acontece no navegador, com bibliotecas locais em `js/vendor/` (sem CDN).
+- O código da ferramenta não faz chamadas de rede, não usa cookies nem armazenamento local; os únicos endereços externos são as fontes do Google.
+- Nomes de arquivo e textos digitados são inseridos na página como texto puro, sem caminho de injeção de código.
+- A página tem Content-Security-Policy e é servida por HTTPS com HSTS pelo GitHub Pages.
+
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 ## Roteiro
 
-- [x] 17 ferramentas rodando 100% no navegador
+- [x] 17 ferramentas rodando 100% no navegador, em cinco categorias com menu dropdown
+- [x] Assinatura desenhada na tela ou por imagem
+- [x] Numeração com fonte, tamanho e posição livre
 - [x] Limite de 200 MB por arquivo
-- [x] Testes automatizados com CI
+- [x] Testes automatizados com CI e teste rigoroso das 17 ferramentas
 - [ ] Proteger PDF com senha
 - [ ] Converter PDF para Word
 - [ ] Atualizar o pdf.js para a versão mais recente
