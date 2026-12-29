@@ -184,7 +184,7 @@ Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações
 
 ## Autor
 
-Pedro Henrique Gonçalves, estudante de ADS na FAETERJ, desenvolvedor web e UX/UI designer.
+Pedro Henrique Gonçalves, estudante de ADS na FAETERJ.
 
 - GitHub: [@Migi-i](https://github.com/Migi-i)
 - Projeto: [github.com/Migi-i/grampo](https://github.com/Migi-i/grampo)
