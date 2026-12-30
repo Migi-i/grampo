@@ -28,8 +28,12 @@
             progressFill = $("progress-fill"), progressText = $("progress-text"),
             errorBox = $("error-box"), result = $("result");
 
-        if (window.pdfjsLib) {
-          pdfjsLib.GlobalWorkerOptions.workerSrc = "js/vendor/pdf.worker.min.js";
+        /* pdf.js 4.2.67 (ESM, via js/vendor/pdf-loader.js): o módulo carrega
+           depois deste script, então o worker é configurado na hora do uso. */
+        function ensurePdfWorker() {
+          if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "js/vendor/pdf.worker.min.js";
+          }
         }
 
         /* ---------- utilidades ---------- */
@@ -199,12 +203,12 @@
           },
           "desbloquear": {
             name: "Desbloquear PDF", cat: "Segurança", color: "--purple", soft: "--purple-soft", kind: "pdf",
-            desc: "Remove a senha e as restrições.",
-            head: "Informe a senha, se houver, e baixe uma cópia livre.",
+            desc: "Remove restrições de edição e impressão.",
+            head: "Para PDFs que abrem sem senha, mas bloqueiam edição ou impressão: baixe uma cópia livre. Senha de abertura o Grampo não remove.",
             dzTitle: "Solte seu PDF aqui para desbloquear",
             dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
-            note: "A senha é usada só aqui no navegador · nada é enviado",
+            note: "Só para PDFs que abrem sem senha · senha de abertura não é removida aqui",
             accept: "application/pdf,.pdf", multiple: false,
             icon: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>'
           },
@@ -243,12 +247,12 @@
           },
           "reparar": {
             name: "Reparar PDF", cat: "Otimizar", color: "--blue", soft: "--blue-soft", kind: "pdf",
-            desc: "Reconstrói um PDF que abre com erro.",
-            head: "Recria a estrutura interna do arquivo, página a página.",
+            desc: "Reconstrói um PDF que abre, mas com erro.",
+            head: "Recria a estrutura interna do arquivo, página a página. Precisa ser um PDF que ainda abre.",
             dzTitle: "Solte seu PDF aqui para reparar",
             dzText: "ou selecione do seu aparelho, ele é processado aqui mesmo, sem sair da página.",
             select: "Selecionar PDF", sample: "Testar com um PDF de exemplo",
-            note: "Funciona mesmo em arquivos que outros leitores recusam",
+            note: "Para arquivos que abrem com erro · PDF que não abre não dá para reparar aqui",
             accept: "application/pdf,.pdf", multiple: false,
             icon: '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>'
           },
@@ -411,6 +415,9 @@
           fileInput.click();
         });
         dropzone.addEventListener("keydown", function (e) {
+          /* só quando o foco está na própria dropzone: Enter/Espaço nos botões
+             internos (Selecionar, Exemplo) pertencem a eles. */
+          if (e.target !== dropzone) return;
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
         });
         $("btn-select").addEventListener("click", function (e) { e.stopPropagation(); fileInput.click(); });
@@ -498,7 +505,10 @@
           $("file-meta").textContent = fmtBytes(bytes.length) + " · abrindo…";
           refreshWorkspace();
 
-          pdfjsLib.getDocument({ data: bytes.slice() }).promise.then(function (doc) {
+          ensurePdfWorker();
+          /* isEvalSupported:false desliga o eval de fontes embutidas (defesa em
+             profundidade contra CVE-2024-4367, já corrigida na 4.2.67). */
+          pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise.then(function (doc) {
             if (token !== state.loadToken) return;
             state.fileName = name;
             state.bytes = bytes;
@@ -530,8 +540,12 @@
             clearDoc();
             refreshWorkspace();
             var msg = "Não consegui abrir esse PDF. Ele pode estar corrompido.";
-            if (err && /password/i.test(err.message || "")) {
-              msg = "Esse PDF está protegido por senha. Remova a senha e tente de novo.";
+            if (err && (err.name === "PasswordException" || /password/i.test(err.message || ""))) {
+              msg = state.mode === "desbloquear"
+                ? "Esse PDF pede senha para abrir, e o Desbloquear não remove nem descobre senha de abertura. Ele só tira restrições de edição e impressão de PDFs que abrem sem senha. Abra o arquivo no programa de origem, salve uma cópia sem senha e tente de novo."
+                : "Esse PDF está protegido por senha de abertura e não pode ser lido aqui. Remova a senha no programa em que ele foi gerado e tente de novo.";
+            } else if (state.mode === "reparar") {
+              msg = "Não consegui abrir esse PDF, então não dá para reparar aqui: o Reparar reconstrói arquivos que ainda abrem, mas com erro. Se nenhum leitor abre o arquivo, tente recuperar uma cópia de outra fonte.";
             }
             showError(msg);
           });
@@ -1786,6 +1800,13 @@
             : $("num-font").value.indexOf("Courier") === 0 ? "'Courier New', monospace" : "Helvetica, Arial, sans-serif";
           label.style.fontWeight = $("num-font").value.indexOf("Bold") !== -1 ? "700" : "400";
           $("num-size-val").textContent = $("num-size").value + " pt";
+          syncSliderAria($("num-preview"), numCustom.x, numCustom.y);
+        }
+        function syncSliderAria(box, x, y) {
+          if (!box) return;
+          box.setAttribute("aria-valuenow", String(Math.round(x * 100)));
+          box.setAttribute("aria-valuetext",
+            "horizontal " + Math.round(x * 100) + "%, vertical " + Math.round(y * 100) + "%");
         }
         ["num-position", "num-font", "num-size"].forEach(function (id) {
           $(id).addEventListener("input", numPreviewSync);
@@ -1837,7 +1858,7 @@
                 var n = start + idx - (skipFirst ? 1 : 0);
                 var label = format === "pagina" ? "Página " + n
                   : format === "de" ? n + " de " + (start + total - 1 - (skipFirst ? 1 : 0))
-                  : format === "traco" ? ",  " + n + ", "
+                  : format === "traco" ? "- " + n + " -"
                   : String(n);
                 var w = page.getWidth(), h = page.getHeight();
                 var tw = font.widthOfTextAtSize(label, size);
@@ -1941,7 +1962,12 @@
             else if (ev.key === "ArrowUp") sign.y -= step;
             else if (ev.key === "ArrowDown") sign.y += step;
             else used = false;
-            if (used) { ev.preventDefault(); signPreviewSync(); }
+            if (used) {
+              ev.preventDefault();
+              sign.x = Math.min(0.95, Math.max(0.05, sign.x));
+              sign.y = Math.min(0.97, Math.max(0.03, sign.y));
+              signPreviewSync();
+            }
           });
           ["sign-width", "sign-size"].forEach(function (id) { $(id).addEventListener("input", signPreviewSync); });
         })();
@@ -1961,6 +1987,7 @@
             el.style.top = (sign.y * 100) + "%";
           });
           img.style.width = $("sign-size").value + "%";
+          syncSliderAria($("sign-preview"), sign.x, sign.y);
         }
         signPreviewSync();
         $("btn-sign").addEventListener("click", function () {
@@ -2048,8 +2075,8 @@
           transformPdf({
             progress: "Removendo a proteção…", title: "Desbloqueado!", suffix: "-desbloqueado.pdf",
             ignoreEncryption: true,
-            note: "Cópia sem senha e sem restrições, gerada no seu navegador. O original continua intacto.",
-            error: "Não consegui desbloquear. Se o PDF tem senha de abertura, confira se ela está certa.",
+            note: "Cópia livre de restrições de edição e impressão, gerada no seu navegador. O original continua intacto.",
+            error: "Não consegui desbloquear este arquivo. Lembrete: o Desbloquear só tira restrições de PDFs que abrem sem senha.",
             run: function (pdf) {
               var idx = pdf.getPageIndices();
               return copyAll(pdf, idx).then(function (outBytes) {
@@ -2065,7 +2092,7 @@
             progress: "Reconstruindo o arquivo…", title: "Reparado!", suffix: "-reparado.pdf",
             ignoreEncryption: true,
             note: "Estrutura interna reconstruída página a página, no seu navegador.",
-            error: "Não consegui reparar este arquivo.",
+            error: "Não consegui reparar este arquivo. O Reparar precisa de um PDF que ainda abre, mesmo com erro.",
             run: function (pdf) {
               var idx = pdf.getPageIndices();
               return copyAll(pdf, idx).then(function (outBytes) {
@@ -2203,6 +2230,7 @@
             label.style.fontSize = Math.max(11, parseInt($("edit-size").value, 10) * 1.3) + "px";
             label.style.color = $("edit-color").value;
           }
+          syncSliderAria($("edit-preview"), editState.x, editState.y);
         }
         (function () {
           var box = $("edit-preview"), dragging = false;
@@ -2215,6 +2243,20 @@
           box.addEventListener("pointerdown", function (ev) { dragging = true; box.setPointerCapture(ev.pointerId); place(ev); });
           box.addEventListener("pointermove", function (ev) { if (dragging) place(ev); });
           box.addEventListener("pointerup", function () { dragging = false; });
+          box.addEventListener("keydown", function (ev) {
+            var step = ev.shiftKey ? 0.05 : 0.01, used = true;
+            if (ev.key === "ArrowLeft") editState.x -= step;
+            else if (ev.key === "ArrowRight") editState.x += step;
+            else if (ev.key === "ArrowUp") editState.y -= step;
+            else if (ev.key === "ArrowDown") editState.y += step;
+            else used = false;
+            if (used) {
+              ev.preventDefault();
+              editState.x = Math.min(0.97, Math.max(0.03, editState.x));
+              editState.y = Math.min(0.97, Math.max(0.03, editState.y));
+              editPreviewSync();
+            }
+          });
           ["edit-text", "edit-size", "edit-color"].forEach(function (id) {
             $(id).addEventListener("input", function () { if (id === "edit-text") editState.imgBytes = null; editPreviewSync(); });
           });

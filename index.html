@@ -7,6 +7,19 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="description" content="Comprima, junte, separe, gire, organize e converta PDFs direto no navegador, sem upload, sem cadastro e sem instalar nada." />
+    <link rel="canonical" href="https://grampo-pdf.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Grampo" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Grampo: Ferramentas de PDF no navegador" />
+    <meta property="og:description" content="Comprima, junte, separe, gire, organize e converta PDFs direto no navegador, sem upload, sem cadastro e sem instalar nada." />
+    <meta property="og:url" content="https://grampo-pdf.vercel.app/" />
+    <meta property="og:image" content="https://grampo-pdf.vercel.app/assets/screenshot-home.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Grampo: Ferramentas de PDF no navegador" />
+    <meta name="twitter:description" content="Comprima, junte, separe, gire, organize e converta PDFs direto no navegador, sem upload, sem cadastro e sem instalar nada." />
+    <meta name="twitter:image" content="https://grampo-pdf.vercel.app/assets/screenshot-home.jpg" />
+    <meta name="theme-color" content="#f4f4f0" />
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
     <title>Grampo: Ferramentas de PDF no navegador</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -408,7 +421,7 @@
                         <option value="simples" selected>1</option>
                         <option value="pagina">Página 1</option>
                         <option value="de">1 de 10</option>
-                        <option value="traco">,  1, </option>
+                        <option value="traco">- 1 -</option>
                       </select>
                     </div>
                     <div class="field">
@@ -422,7 +435,7 @@
                   </div>
                   <div class="num-preview-wrap hidden" id="num-preview-wrap">
                     <p class="hint">Clique ou arraste na página para colocar a numeração onde quiser. A posição vale para todas as páginas.</p>
-                    <div class="num-preview" id="num-preview" role="slider" aria-label="Posição livre da numeração" tabindex="0">
+                    <div class="num-preview" id="num-preview" role="slider" aria-label="Posição livre da numeração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="horizontal 50%, vertical 94%" tabindex="0">
                       <span class="num-preview-label" id="num-preview-label">1</span>
                     </div>
                   </div>
@@ -476,7 +489,7 @@
                     <input type="file" id="sign-file" accept="image/png,image/jpeg" class="hidden" />
                   </div>
                   <p class="hint" style="color:var(--muted);font-size:0.85rem;margin:0 0 0.5rem">Clique ou arraste na prévia para posicionar a assinatura.</p>
-                  <div class="num-preview" id="sign-preview" role="slider" aria-label="Posição da assinatura" tabindex="0">
+                  <div class="num-preview" id="sign-preview" role="slider" aria-label="Posição da assinatura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="horizontal 50%, vertical 82%" tabindex="0">
                     <img id="sign-preview-img" class="sign-preview-img hidden" alt="Prévia da assinatura" />
                     <span class="num-preview-label" id="sign-preview-label">assinatura</span>
                   </div>
@@ -487,8 +500,8 @@
                 </div>
 
                 <div id="panel-desbloquear" class="hidden">
-                  <h3 class="panel-title">Remover senha e restrições</h3>
-                  <p style="color:var(--muted);margin:0 0 1.1rem">Gera uma cópia livre do PDF, sem senha e sem bloqueio de edição ou impressão. Funciona em PDFs com restrições de edição/impressão; senha de abertura desconhecida o Grampo não quebra.</p>
+                  <h3 class="panel-title">Remover restrições</h3>
+                  <p style="color:var(--muted);margin:0 0 1.1rem">Gera uma cópia livre do PDF, sem bloqueio de edição ou impressão. Funciona em PDFs que abrem sem senha, mas têm restrições de edição/impressão. Se o arquivo pede senha para abrir, o Grampo não remove nem descobre essa senha: abra o PDF no programa de origem, salve uma cópia sem senha e tente de novo.</p>
                   <button class="btn btn-primary btn-big" id="btn-unlock" type="button">Desbloquear e baixar</button>
                 </div>
 
@@ -530,7 +543,7 @@
 
                 <div id="panel-reparar" class="hidden">
                   <h3 class="panel-title">Reconstruir o arquivo</h3>
-                  <p style="color:var(--muted);margin:0 0 1.2rem">Recria a estrutura interna do PDF página a página, útil quando o arquivo abre com erro ou outro leitor recusa.</p>
+                  <p style="color:var(--muted);margin:0 0 1.2rem">Recria a estrutura interna do PDF página a página, útil quando o arquivo abre, mas com erro, ou outro leitor recusa. Se o PDF não abre de jeito nenhum, o Grampo não consegue lê-lo para reparar.</p>
                   <button class="btn btn-primary btn-big" id="btn-repair" type="button">Reparar e baixar</button>
                 </div>
 
@@ -563,7 +576,7 @@
                     <input type="file" id="edit-file" accept="image/png,image/jpeg" class="hidden" />
                   </div>
                   <p class="hint" style="color:var(--muted);font-size:0.85rem;margin:0 0 0.5rem">Clique ou arraste na prévia para posicionar.</p>
-                  <div class="num-preview" id="edit-preview" role="slider" aria-label="Posição da edição" tabindex="0" style="margin-bottom:1.2rem">
+                  <div class="num-preview" id="edit-preview" role="slider" aria-label="Posição da edição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="horizontal 50%, vertical 50%" tabindex="0" style="margin-bottom:1.2rem">
                     <img id="edit-preview-img" class="sign-preview-img hidden" alt="Prévia da imagem" />
                     <span class="num-preview-label" id="edit-preview-label">seu texto</span>
                   </div>
@@ -661,6 +674,7 @@
                 <li><button type="button" data-goto="separar"><strong>Separar PDF</strong>: extraia páginas, divida por intervalos ou gere um PDF por página.</button></li>
                 <li><button type="button" data-goto="organizar"><strong>Organizar páginas</strong>: reordene e remova páginas vendo as miniaturas.</button></li>
                 <li><button type="button" data-goto="girar"><strong>Girar PDF</strong>: corrija páginas deitadas ou de cabeça para baixo, uma a uma ou todas.</button></li>
+                <li><button type="button" data-goto="inverter"><strong>Inverter ordem</strong>: vira o documento de trás pra frente, a última página vira a primeira.</button></li>
               </ul>
             </div>
             <div class="cat-row">
@@ -669,8 +683,8 @@
                 <h3>Leve para enviar</h3>
               </div>
               <ul class="cat-tools">
-                <li><button type="button" data-goto="comprimir"><strong>Comprimir PDF</strong>: três níveis de força, tons de cinza e opção de preservar o texto selecionável.</button></li>
-                <li><button type="button" data-goto="comprimir"><strong>Comparativo antes/depois</strong>: veja quanto encolheu antes de baixar, sem surpresa.</button></li>
+                <li><button type="button" data-goto="comprimir"><strong>Comprimir PDF</strong>: três níveis de força, tons de cinza e opção de preservar o texto selecionável, com comparativo antes/depois para ver quanto encolheu antes de baixar.</button></li>
+                <li><button type="button" data-goto="reparar"><strong>Reparar PDF</strong>: reconstrói a estrutura interna de um arquivo que abre, mas com erro ou recusado por outro leitor.</button></li>
               </ul>
             </div>
             <div class="cat-row">
@@ -681,6 +695,7 @@
               <ul class="cat-tools">
                 <li><button type="button" data-goto="imagens-pdf"><strong>Imagens para PDF</strong>: fotos e capturas de tela viram um documento, uma por página.</button></li>
                 <li><button type="button" data-goto="pdf-jpg"><strong>PDF para JPG</strong>: cada página vira uma imagem, na resolução que você escolher.</button></li>
+                <li><button type="button" data-goto="extrair-imagens"><strong>Extrair imagens</strong>: tira as imagens embutidas e entrega todas em PNG, num ZIP.</button></li>
                 <li><button type="button" data-goto="texto"><strong>Extrair texto</strong>: o conteúdo escrito sai num arquivo .txt, pronto para citar e colar.</button></li>
               </ul>
             </div>
@@ -692,13 +707,18 @@
               <ul class="cat-tools">
                 <li><button type="button" data-goto="marca"><strong>Marca d'água</strong>: texto transparente sobre todas as páginas, no centro ou repetido.</button></li>
                 <li><button type="button" data-goto="numerar"><strong>Numerar páginas</strong>: posição (6 lugares ou livre, arrastando na prévia), fonte, tamanho, formato e número inicial, com opção de pular a capa.</button></li>
+                <li><button type="button" data-goto="recortar"><strong>Recortar páginas</strong>: corta as margens de todas as páginas, em porcentagem de cada lado.</button></li>
+                <li><button type="button" data-goto="editar"><strong>Editar PDF</strong>: adicione texto ou imagem sobre as páginas, posicionando na prévia.</button></li>
+              </ul>
+            </div>
+            <div class="cat-row">
+              <div>
+                <span class="cat-tag" style="color:var(--purple)">Segurança</span>
+                <h3>Assinatura e restrições</h3>
+              </div>
+              <ul class="cat-tools">
                 <li><button type="button" data-goto="assinatura"><strong>Assinar PDF</strong>: desenhe sua assinatura com o mouse ou o dedo (ou envie uma imagem) e posicione onde quiser.</button></li>
-                <li><button type="button" data-goto="desbloquear"><strong>Desbloquear PDF</strong>: remove senha e restrições de edição e impressão.</button></li>
-                <li><button type="button" data-goto="recortar"><strong>Recortar páginas</strong>: corta as margens de todas as páginas.</button></li>
-                <li><button type="button" data-goto="inverter"><strong>Inverter ordem</strong>: vira o documento de trás pra frente.</button></li>
-                <li><button type="button" data-goto="extrair-imagens"><strong>Extrair imagens</strong>: tira as imagens embutidas e entrega em ZIP.</button></li>
-                <li><button type="button" data-goto="reparar"><strong>Reparar PDF</strong>: reconstrói um arquivo que abre com erro.</button></li>
-                <li><button type="button" data-goto="editar"><strong>Editar PDF</strong>: adicione texto ou imagem sobre as páginas.</button></li>
+                <li><button type="button" data-goto="desbloquear"><strong>Desbloquear PDF</strong>: remove restrições de edição e impressão de um PDF que abre sem senha. Senha de abertura o Grampo não remove nem descobre.</button></li>
               </ul>
             </div>
           </div>
@@ -772,11 +792,11 @@
             </details>
             <details>
               <summary>Existe limite de tamanho ou de páginas?</summary>
-              <p>Não há limite imposto pela ferramenta. O teto é a memória do seu aparelho: PDFs com centenas de páginas em alta resolução podem demorar ou travar em celulares mais simples. Se isso acontecer, separe o documento em partes menores primeiro e comprima cada uma.</p>
+              <p>Sim: o limite é de <strong>200 MB por arquivo</strong> (e por lote, ao juntar PDFs ou converter imagens). Não há um número máximo fixo de páginas, mas o teto prático é a memória do seu aparelho: PDFs com centenas de páginas em alta resolução podem demorar ou travar em celulares mais simples. Se isso acontecer, separe o documento em partes menores primeiro e comprima cada uma.</p>
             </details>
             <details>
               <summary>Funciona com PDF protegido por senha?</summary>
-              <p>Não. Arquivos com senha de abertura não podem ser lidos pelo navegador. Remova a senha no programa em que o PDF foi gerado e tente de novo.</p>
+              <p>Depende do tipo de proteção. Arquivos com <strong>senha de abertura</strong> não podem ser lidos pelo navegador, e o Grampo não remove nem descobre essa senha: remova a senha no programa em que o PDF foi gerado e tente de novo. Já PDFs que abrem sem senha, mas têm <strong>restrições de edição ou impressão</strong>, funcionam: a ferramenta <strong>Desbloquear PDF</strong> gera uma cópia livre dessas restrições.</p>
             </details>
           </div>
         </div>
@@ -800,7 +820,7 @@
     </footer>
 
     <script src="js/vendor/pdf-lib.min.js"></script>
-    <script src="js/vendor/pdf.min.js"></script>
+    <script type="module" src="js/vendor/pdf-loader.js"></script>
     <script src="js/vendor/jszip.min.js"></script>
     <script src="js/app.js"></script>
   </body>

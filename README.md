@@ -51,7 +51,7 @@ O Grampo é **gratuito**, sem cadastro e sem limite de uso. O tamanho máximo de
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
 
-Bibliotecas em `js/vendor/`, sem depender de CDN: [pdf-lib](https://pdf-lib.js.org/), [pdf.js](https://mozilla.github.io/pdf.js/) e [JSZip](https://stuk.github.io/jszip/).
+Bibliotecas em `js/vendor/`, sem depender de CDN: [pdf-lib](https://pdf-lib.js.org/), [pdf.js](https://mozilla.github.io/pdf.js/) 4.2.67 (build legacy em módulo ES, carregada por `js/vendor/pdf-loader.js`, com `isEvalSupported: false`) e [JSZip](https://stuk.github.io/jszip/).
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
@@ -68,7 +68,7 @@ São **17 ferramentas**, organizadas em cinco categorias, as mesmas do menu drop
 
 **Otimizar PDF**
 - Comprimir PDF, três níveis (Leve, Equilibrado, Forte), com comparativo de tamanho antes/depois, e a garantia de nunca entregar um arquivo maior que o original
-- Reparar PDF, reconstrói a estrutura de um arquivo que abre com erro
+- Reparar PDF, reconstrói a estrutura de um arquivo que abre, mas com erro (arquivo que não abre de jeito nenhum não dá para reparar no navegador)
 
 **Converter PDF**
 - Imagens para PDF, JPG, PNG, WebP e GIF, com tamanho de página e margem
@@ -125,9 +125,11 @@ grampo/
 │   ├── app.js
 │   └── vendor/
 │       ├── pdf-lib.min.js
+│       ├── pdf-loader.js
 │       ├── pdf.min.js
 │       ├── pdf.worker.min.js
 │       └── jszip.min.js
+├── vercel.json
 └── tests/
     └── smoke.test.mjs
 ```
@@ -147,7 +149,7 @@ Em 28/12/2026, um teste rigoroso exercitou as **17 ferramentas** no site ao vivo
 - Nenhum arquivo é enviado para servidor: todo o processamento acontece no navegador, com bibliotecas locais em `js/vendor/` (sem CDN).
 - O código da ferramenta não faz chamadas de rede, não usa cookies nem armazenamento local; os únicos endereços externos são as fontes do Google.
 - Nomes de arquivo e textos digitados são inseridos na página como texto puro, sem caminho de injeção de código.
-- A página tem Content-Security-Policy e é servida por HTTPS com HSTS pelo GitHub Pages.
+- A página tem Content-Security-Policy e é servida por HTTPS com HSTS pelo GitHub Pages. Na Vercel, o `vercel.json` adiciona cabeçalhos de segurança (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` e `Permissions-Policy`).
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
@@ -160,7 +162,7 @@ Em 28/12/2026, um teste rigoroso exercitou as **17 ferramentas** no site ao vivo
 - [x] Testes automatizados com CI e teste rigoroso das 17 ferramentas
 - [ ] Proteger PDF com senha
 - [ ] Converter PDF para Word
-- [ ] Atualizar o pdf.js para a versão mais recente
+- [x] pdf.js atualizado para a 4.2.67, com a correção da CVE-2024-4367
 
 Veja as [issues abertas](https://github.com/Migi-i/grampo/issues) para a lista completa de ideias e problemas conhecidos.
 
