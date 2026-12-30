@@ -121,3 +121,25 @@ test("open graph, canonical e vercel.json com headers de seguranca", () => {
     assert.ok(keys.includes(k), `faltando header: ${k}`);
   }
 });
+
+test("FAQ da numeracao lista o formato - 1 -", () => {
+  const html = read("index.html");
+  assert.match(html, /formato \(<em>1<\/em>, <em>Página 1<\/em>, <em>1 de 10<\/em>, <em>- 1 -<\/em>\)/);
+});
+
+test("README do desbloquear nao promete senha conhecida", () => {
+  const readme = read("README.md");
+  assert.doesNotMatch(readme, /senhas de abertura desconhecidas/);
+  assert.match(readme, /Desbloquear PDF, remove restrições de edição e impressão de PDFs que abrem sem senha/);
+  assert.match(readme, /Não remove nem descobre senha de abertura, mesmo que você saiba qual é/);
+});
+
+test("entrada de arquivo aguarda as bibliotecas antes de recusar", () => {
+  const app = read("js/app.js");
+  assert.match(app, /function waitForLibs\(\)/);
+  assert.match(app, /LIBS_WAIT_MS = 15000/);
+  assert.doesNotMatch(app, /ainda não carregaram/);
+  // loadBytes, addMergeEntries e o exemplo passam pela espera
+  assert.equal((app.match(/waitForLibs\(\)\.then/g) || []).length, 3);
+  assert.match(app, /As bibliotecas da ferramenta não carregaram\. Verifique sua conexão e recarregue a página/);
+});

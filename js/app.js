@@ -68,8 +68,23 @@
         }
         function requireLibs() {
           if (libsReady()) return true;
-          showError("As bibliotecas da ferramenta ainda não carregaram. Verifique sua conexão e recarregue a página.");
+          showError("As bibliotecas da ferramenta não carregaram. Verifique sua conexão e recarregue a página para tentar de novo.");
           return false;
+        }
+        /* O pdf.js carrega como módulo, depois deste script: nos primeiros
+           instantes ele pode ainda não estar pronto, e isso não é erro.
+           Quem recebe arquivo aguarda aqui antes de recusar; só depois do
+           prazo é que o carregamento é tratado como falha de verdade. */
+        var LIBS_WAIT_MS = 15000;
+        function waitForLibs() {
+          if (libsReady()) return Promise.resolve(true);
+          return new Promise(function (resolve) {
+            var started = Date.now();
+            var timer = setInterval(function () {
+              if (libsReady()) { clearInterval(timer); resolve(true); }
+              else if (Date.now() - started >= LIBS_WAIT_MS) { clearInterval(timer); resolve(false); }
+            }, 50);
+          });
         }
         function setBusy(b) {
           state.busy = b;
@@ -495,7 +510,15 @@
         }
 
         function loadBytes(name, bytes) {
-          if (!requireLibs()) return;
+          if (!libsReady()) {
+            clearError(); hideResult();
+            setProgress(8, "Preparando a ferramenta…");
+            waitForLibs().then(function (ok) {
+              if (!ok) { hideProgress(); requireLibs(); return; }
+              loadBytes(name, bytes);
+            });
+            return;
+          }
           clearError(); hideResult(); hideProgress();
           var token = ++state.loadToken;
           state.loading = true;
@@ -554,7 +577,17 @@
         /* ---------- PDF de exemplo ---------- */
         $("btn-sample").addEventListener("click", function (e) {
           e.stopPropagation();
-          if (!requireLibs() || state.busy) return;
+          if (state.busy) return;
+          if (!libsReady()) {
+            setBusy(true);
+            setProgress(8, "Preparando a ferramenta…");
+            waitForLibs().then(function (ok) {
+              setBusy(false); hideProgress();
+              if (!ok) { requireLibs(); return; }
+              $("btn-sample").click();
+            });
+            return;
+          }
           var kind = TOOLS[state.mode].kind;
           setBusy(true);
           setProgress(10, "Gerando exemplo…");
@@ -1061,7 +1094,14 @@
         }
 
         function addMergeEntries(entries) {
-          if (!requireLibs()) return Promise.resolve();
+          if (!libsReady()) {
+            setProgress(8, "Preparando a ferramenta…");
+            return waitForLibs().then(function (ok) {
+              hideProgress();
+              if (!ok) { requireLibs(); return; }
+              return addMergeEntries(entries);
+            });
+          }
           clearError(); hideResult();
           var rejected = [];
           var chain = Promise.resolve();

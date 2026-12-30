@@ -84,7 +84,7 @@ São **17 ferramentas**, organizadas em cinco categorias, as mesmas do menu drop
 
 **Segurança do PDF**
 - Assinar PDF, desenhe a assinatura com o mouse ou o dedo (cor e espessura da caneta) ou envie uma imagem dela, posicione arrastando numa prévia real da página e aplique na primeira, última ou em todas as páginas. É assinatura visual, não certificado digital gov.br/ICP-Brasil
-- Desbloquear PDF, remove restrições de edição/impressão (não quebra senhas de abertura desconhecidas)
+- Desbloquear PDF, remove restrições de edição e impressão de PDFs que abrem sem senha, gerando uma cópia livre. Não remove nem descobre senha de abertura, mesmo que você saiba qual é: se o arquivo pede senha para abrir, salve antes uma cópia sem senha no programa de origem
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
